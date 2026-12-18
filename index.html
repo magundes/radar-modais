@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radar Modais — Infraestrutura, Portos, Aeroportos, Hidrovias, Rodovias e Ferrovias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F6F8FA;
+            --surface: #FFFFFF;
+            --text: #0F172A;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --accent: #0F4C5C;
+            --accent-hover: #135D70;
+            --tag-bg: #E6FFFA;
+            --tag-text: #047481;
+            --badge-paywall: #FEF3C7;
+            --badge-paywall-text: #B45309;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+            --transition: all 0.2s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0B0F19;
+            --surface: #111827;
+            --text: #F1F5F9;
+            --text-muted: #94A3B8;
+            --border: #1E293B;
+            --accent: #14B8A6;
+            --accent-hover: #2DD4BF;
+            --tag-bg: #042F2E;
+            --tag-text: #5EEAD4;
+            --badge-paywall: #451A03;
+            --badge-paywall-text: #FBBF24;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 4rem;
+            transition: var(--transition);
+        }
+
+        header {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .logo-area h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .logo-area h1 span {
+            color: var(--accent);
+        }
+
+        .logo-area p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-box {
+            position: relative;
+            width: 280px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--bg);
+            color: var(--text);
+            font-size: 0.875rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(15, 76, 92, 0.15);
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem;
+            cursor: pointer;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            background-color: var(--bg);
+        }
+
+        /* Sticky Navigation Tabs */
+        nav.tabs-nav {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 73px;
+            z-index: 90;
+            padding: 0 2rem;
+        }
+
+        .tabs-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.85rem 1.25rem;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            color: var(--text);
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-header {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .section-header span {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .card-source {
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-title a {
+            color: var(--text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .card-title a:hover {
+            color: var(--accent);
+        }
+
+        .card-summary {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 0.75rem;
+            margin-top: auto;
+        }
+
+        .tag {
+            background-color: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+        }
+
+        .badge-paywall {
+            background-color: var(--badge-paywall);
+            color: var(--badge-paywall-text);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        footer.site-footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.8125rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .search-box {
+                width: 100%;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            header {
+                padding: 1rem;
+            }
+            nav.tabs-nav {
+                padding: 0 1rem;
+            }
+            main {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <header>
+        <div class="header-top">
+            <div class="logo-area">
+                <h1><span>⚡</span> Radar Modais</h1>
+                <p>Ecossistema Radar do Eixo / Pregão Matinal • Infraestrutura e Logística</p>
+            </div>
+            <div class="header-actions">
+                <div class="search-box">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" id="searchInput" placeholder="Buscar portos, aeroportos, rodovias..." onkeyup="filterNews()">
+                </div>
+                <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema">
+                    <svg id="themeIcon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="tabs-nav">
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="switchTab('portos')">Portos</button>
+            <button class="tab-btn" onclick="switchTab('aeroportos')">Aeroportos</button>
+            <button class="tab-btn" onclick="switchTab('hidrovias')">Hidrovias</button>
+            <button class="tab-btn" onclick="switchTab('rodovias-ferrovias')">Rodovias & Ferrovias</button>
+            <button class="tab-btn" onclick="switchTab('regulacao-dou')">Regulação & DOU</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- PORTOS -->
+        <div id="tab-portos" class="tab-content active">
+            <div class="section-header">
+                <h2>Portos & Terminais Marítimos</h2>
+                <span>Atualizado em: <strong id="updateTimePortos">--/--/---- --:--</strong></span>
+            </div>
+            <div class="grid" id="grid-portos">
+                
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Portos e Navios</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://www.portosenavios.com.br/noticias/portos-e-logistica/kn-energies-assina-contrato-de-10-anos-para-operar-o-terminal-de-gnl-de-barcarena-no-para" target="_blank" rel="noopener">KN Energies assina contrato de 10 anos para operar o terminal de GNL de Barcarena, no Pará</a></h3>
+                    <p class="card-summary"><p class="pn-trecho">A operadora lituana de terminais de energia KN Energies assinou contrato de dez anos com a Centrais Elétricas Barcarena (CELBA), do grupo Arxen, para operar e…Conteúdo…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Portos e Navios</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://www.portosenavios.com.br/noticias/portos-e-logistica/apm-t-pecem-supera-recorde-de-movimentacao-antes-do-fim-de-2026" target="_blank" rel="noopener">APM-T Pecém supera recorde de movimentação antes do fim de 2026</a></h3>
+                    <p class="card-summary">A APM Terminals Pecém (CE) alcançou um novo recorde histórico de movimentação de contêineres em 16 de dezembro de 2026, ao atingir 714.478 TEUs. A marca foi registrada após a conclusão das operações do navio MSC DARIA, integrante do serviço marítimo …</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Portos e Navios</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://www.portosenavios.com.br/noticias/portos-e-logistica/terminal-da-ascensus-em-paranagua-projeta-fechar-2026-com-mais-de-200-mil-veiculos-e-preve-300-mil-em-2027" target="_blank" rel="noopener">Terminal da Ascensus em Paranaguá ultrapassa 200 mil veículos em 2026 e prevê 300 mil em 2027</a></h3>
+                    <p class="card-summary">O Terminal de Veículos Ascensus, no Porto de Paranaguá (PR), projeta fechar 2026 com mais de 200 mil veículos movimentados, somando importação e exportação, segundo comunicado divulgado em dezembro pelo Ascensus Group. A empresa calcula alta de 88% s…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Portos e Navios</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://www.portosenavios.com.br/noticias/ind-naval-e-offshore/enseada-amplia-perspectivas-com-autorizacao-para-operar-conteineres" target="_blank" rel="noopener">Enseada amplia perspectivas com autorização para operar contêineres</a></h3>
+                    <p class="card-summary"><p class="pn-trecho">A Agência Nacional de Transportes Aquaviários (Antaq) autorizou a Enseada Indústria Naval a realizar operações de movimentação e armazenagem de cargas conteinerizadas em seu terminal de…Conteúdo…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Portos e Navios</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://www.portosenavios.com.br/noticias/portos-e-logistica/consorcio-vence-leilao-do-corredor-ferroviario-minas-rio-primeiro-chamamento-publico-do-pais" target="_blank" rel="noopener">Consórcio vence leilão do corredor ferroviário Minas-Rio, primeiro chamamento público do país</a></h3>
+                    <p class="card-summary">O Consórcio Logístico Integrado Minas Angra, formado pelas empresas Aliseo, Tpar e Raff Infra, venceu o leilão do Corredor Ferroviário Minas-Rio, realizado na quinta-feira (17) na B3, em São Paulo. Foi o primeiro chamamento público para autorização f…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">CONCESSÃO</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+            </div>
+        </div>
+
+        <!-- AEROPORTOS -->
+        <div id="tab-aeroportos" class="tab-content">
+            <div class="section-header">
+                <h2>Aeroportos & Aviação Civil</h2>
+                <span>Atualizado em: <strong id="updateTimeAeroportos">--/--/---- --:--</strong></span>
+            </div>
+            <div class="grid" id="grid-aeroportos">
+                
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Aeroflap</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://www.aeroflap.com.br/bh-airport-recebe-fabrica-da-felicidade-da-coca-cola-com-experiencia-de-natal-para-passageiros/" target="_blank" rel="noopener">BH Airport recebe Fábrica da Felicidade da Coca-Cola com experiência de Natal para passageiros</a></h3>
+                    <p class="card-summary">Atração ficará no Terminal 1 até 6 de janeiro de 2027, com cenário temático, atividades natalinas e presença do Papai Noel entre os dias 19 e 24 de dezembro. O BH Airport, em parceria com a ASUR Brasil...</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Aeroflap</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://www.aeroflap.com.br/eua-querem-acelerar-corrida-espacial-e-faa-propoe-regras-mais-flexiveis-para-lancamentos/" target="_blank" rel="noopener">EUA querem acelerar corrida espacial e FAA propõe regras mais flexíveis para lançamentos</a></h3>
+                    <p class="card-summary">A Administração Federal de Aviação dos Estados Unidos (FAA) anunciou duas novas propostas regulatórias para simplificar os processos de solicitação de licenças de lançamento e reentrada de veículos espaciais. As iniciativas fazem parte de um conjunto…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Aeroflap</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://www.aeroflap.com.br/aeroporto-de-guarulhos-suspendera-recebimento-de-cargas-por-cinco-dias-devido-ao-alto-volume-de-importacoes/" target="_blank" rel="noopener">Aeroporto de Guarulhos suspenderá recebimento de cargas por cinco dias devido ao alto volume de importações</a></h3>
+                    <p class="card-summary">A GRU Airport, concessionária responsável pelo Aeroporto Internacional de São Paulo, em Guarulhos, suspenderá temporariamente o recebimento de novas cargas no Terminal de Cargas (TECA) a partir da próxima segunda-feira, 7 de dezembro de 2026, à 0h. A…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Aero Magazine</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://aeromagazine.uol.com.br/artigo/inframerica-assume-dez-aeroportos-regionais-leilao-brasilia.html" target="_blank" rel="noopener">Inframerica ficará no controle do aeroporto de Brasília até 2037</a></h3>
+                    <p class="card-summary">Inframerica vence leilão de repactuação da concessão de Brasília e assume dez aeroportos regionais, com R$ 2,1 bilhões em investimentos até 2037</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">CONCESSÃO</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Aero Magazine</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://aeromagazine.uol.com.br/artigo/anac-prorroga-consulta-slots-aeroporto-congonhas-2027.html" target="_blank" rel="noopener">ANAC prorroga consulta sobre slots no aeroporto de Congonhas</a></h3>
+                    <p class="card-summary">ANAC prorroga até 26 de fevereiro de 2027 a consulta sobre critérios de alocação de slots e acesso de novas companhias aéreas no aeroporto de Congonhas</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">UTILIDADE PÚBLICA</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+            </div>
+        </div>
+
+        <!-- HIDROVIAS -->
+        <div id="tab-hidrovias" class="tab-content">
+            <div class="section-header">
+                <h2>Hidrovias & Navegação Interior</h2>
+                <span>Atualizado em: <strong id="updateTimeHidrovias">--/--/---- --:--</strong></span>
+            </div>
+            <div class="grid" id="grid-hidrovias">
+                
+            </div>
+        </div>
+
+        <!-- RODOVIAS & FERROVIAS -->
+        <div id="tab-rodovias-ferrovias" class="tab-content">
+            <div class="section-header">
+                <h2>Rodovias & Ferrovias (Ministério dos Transportes)</h2>
+                <span>Atualizado em: <strong id="updateTimeRodoviasFerrovias">--/--/---- --:--</strong></span>
+            </div>
+            <div class="grid" id="grid-rodovias-ferrovias">
+                
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">G1 Economia</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://g1.globo.com/es/espirito-santo/noticia/2026/12/18/duplicacao-da-br-262-no-es-comeca-por-trecho-entre-marechal-floriano-e-pedra-azul-projeto-preve-viadutos-e-pontes.ghtml" target="_blank" rel="noopener">Duplicação da BR-262 no ES começa por trecho entre Marechal Floriano e Pedra Azul; projeto prevê viadutos e pontes</a></h3>
+                    <p class="card-summary"><img src="https://s2-g1.glbimg.com/16cLMEKHnVFBsCro71RbNvp16Qo=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/J/m/ZddrchTGSUrYuBIbNbAg/thumb-fotos-1-.jpg" /><br /> Trecho da BR-262 na Região Serrana do Espírito Sant…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">G1 Economia</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://g1.globo.com/df/distrito-federal/noticia/2026/12/17/inframerica-da-unico-lance-vence-leilao-e-mantem-administracao-do-aeroporto-de-brasilia.ghtml" target="_blank" rel="noopener">Inframerica dá único lance, vence leilão e mantém administração do Aeroporto de Brasília</a></h3>
+                    <p class="card-summary"><img src="https://s2-g1.glbimg.com/Yxoo3Bv_SOskONs-RK0cWYt8ZvU=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2025/e/E/BnnKXYQhe9tOTKa2EEog/aeroporto-de-brasilia-bento-viana.webp" /><br /> Vista aérea do Aeroporto de Bra…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">CONCESSÃO</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">G1 Economia</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://g1.globo.com/economia/noticia/2026/12/16/justica-prorroga-ate-junho-de-2027-suspensao-de-cobrancas-contra-a-braskem.ghtml" target="_blank" rel="noopener">Justiça prorroga até junho de 2027 suspensão de cobranças contra a Braskem</a></h3>
+                    <p class="card-summary"><img src="https://s2-g1.glbimg.com/Iwa5zU0lR5OHQBP0Q_gEnaJBMJo=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/c/j/A9yqGMQLyyEfeAcqFyHA/whatsapp-image-2026-10-26-at-08.44.11.jpeg" /><br /> Inscrições no Programa de E…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">G1 Economia</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://g1.globo.com/ba/bahia/noticia/2026/12/16/conversamos-com-tradutor-do-celular-como-trabalhadores-chineses-organizaram-paralisacao-nas-obras-da-byd-na-bahia.ghtml" target="_blank" rel="noopener">'Conversamos com tradutor do celular': como trabalhadores chineses organizaram paralisação nas obras da BYD na Bahia</a></h3>
+                    <p class="card-summary"><img src="https://s2-g1.glbimg.com/P095gX2CWQBM9H5L8kKWGE8VQ04=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/j/p/HCd2LTSjinUqpxs7s3hA/foto-1-golpista-24-.png" /><br /> Funcionários chineses da BYD relatam ameaças e…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">InfoMoney</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://www.infomoney.com.br/mercados/o-que-esperar-da-petrobras-petr3-petr4-em-2027/" target="_blank" rel="noopener">O que esperar da Petrobras (PETR3; PETR4) em 2027?</a></h3>
+                    <p class="card-summary"><img width="300" height="197" src="https://www.infomoney.com.br/wp-content/uploads/2026/10/Captura-de-tela-2026-10-29-102427.png?fit=300%2C197&amp;quality=70&amp;strip=all" class="attachment-medium size-medium wp-post-image" alt="" style="float:right…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+            </div>
+        </div>
+
+        <!-- REGULAÇÃO & DOU -->
+        <div id="tab-regulacao-dou" class="tab-content">
+            <div class="section-header">
+                <h2>Regulação, Editais & DOU</h2>
+                <span>Atualizado em: <strong id="updateTimeRegulacaoDou">--/--/---- --:--</strong></span>
+            </div>
+            <div class="grid" id="grid-regulacao-dou">
+                
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Agência Senado</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://www12.senado.leg.br/noticias/materias/2026/12/18/uso-de-carros-voadores-no-transporte-urbano-avanca-no-senado" target="_blank" rel="noopener">Uso de carros voadores no transporte urbano avança no Senado</a></h3>
+                    <p class="card-summary">A Comissão de Infraestrutura (CI) aprovou na quarta-feira (16) substitutivo (texto alternativo) à proposta que estabelece normas para o uso de aeronaves elétricas de decolagem e pouso vertical no transporte urbano. O objetivo é ampliar as alternativa…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag">INOVAÇÃO</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Radar Modais • Ecossistema Radar do Eixo / Pregão Matinal • Desenvolvido para Inteligência Logística</p>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById('tab-' + tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('radar_theme', newTheme);
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('radar_theme') || 'light';
+        document.body.setAttribute('data-theme', savedTheme);
+
+        // Client-side quick search
+        function filterNews() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('.card-title').textContent.toLowerCase();
+                const summary = card.querySelector('.card-summary') ? card.querySelector('.card-summary').textContent.toLowerCase() : '';
+                const source = card.querySelector('.card-source').textContent.toLowerCase();
+                
+                if (title.includes(query) || summary.includes(query) || source.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Set update timestamps
+        const nowStr = new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+        ['updateTimePortos', 'updateTimeAeroportos', 'updateTimeHidrovias', 'updateTimeRodoviasFerrovias', 'updateTimeRegulacaoDou'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = nowStr;
+        });
+    </script>
+</body>
+</html>
