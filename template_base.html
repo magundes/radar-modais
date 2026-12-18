@@ -6,122 +6,151 @@
     <title>Radar Modais — Infraestrutura, Portos, Aeroportos, Hidrovias, Rodovias e Ferrovias</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #F6F8FA;
             --surface: #FFFFFF;
+            --surface-2: #F1F5F9;
             --text: #0F172A;
             --text-muted: #64748B;
             --border: #E2E8F0;
             --accent: #0F4C5C;
             --accent-hover: #135D70;
-            --tag-bg: #E6FFFA;
-            --tag-text: #047481;
+            --accent-ink: #0F4C5C;
+            --accent-soft: #E6F1F4;
             --badge-paywall: #FEF3C7;
-            --badge-paywall-text: #B45309;
-            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-            --transition: all 0.2s ease;
+            --badge-paywall-text: #92400E;
+            --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 10px 24px -12px rgba(15, 23, 42, 0.28);
+            --radius: 8px;
+            --transition: all 0.18s ease;
+
+            /* Tags editoriais — cores com contraste AA (claro) */
+            --tag-inov-bg: #EDE9FE;  --tag-inov-fg: #5B21B6;
+            --tag-conc-bg: #DBEAFE;  --tag-conc-fg: #1E40AF;
+            --tag-reg-bg:  #FEF3C7;  --tag-reg-fg:  #92400E;
+            --tag-imp-bg:  #CCFBF1;  --tag-imp-fg:  #115E59;
+            --tag-util-bg: #E2E8F0;  --tag-util-fg: #334155;
         }
 
         [data-theme="dark"] {
             --bg: #0B0F19;
             --surface: #111827;
+            --surface-2: #1E293B;
             --text: #F1F5F9;
             --text-muted: #94A3B8;
             --border: #1E293B;
             --accent: #14B8A6;
             --accent-hover: #2DD4BF;
-            --tag-bg: #042F2E;
-            --tag-text: #5EEAD4;
+            --accent-ink: #5EEAD4;
+            --accent-soft: #0F2E2A;
             --badge-paywall: #451A03;
             --badge-paywall-text: #FBBF24;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+
+            --tag-inov-bg: #2E1065;  --tag-inov-fg: #C4B5FD;
+            --tag-conc-bg: #1E3A8A;  --tag-conc-fg: #93C5FD;
+            --tag-reg-bg:  #451A03;  --tag-reg-fg:  #FCD34D;
+            --tag-imp-bg:  #042F2E;  --tag-imp-fg:  #5EEAD4;
+            --tag-util-bg: #1E293B;  --tag-util-fg: #CBD5E1;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background-color: var(--bg);
             color: var(--text);
-            line-height: 1.5;
+            line-height: 1.55;
             padding-bottom: 4rem;
             transition: var(--transition);
+            -webkit-font-smoothing: antialiased;
         }
 
+        ::selection { background: var(--accent); color: #fff; }
+
+        /* ---------- Header ---------- */
         header {
             background-color: var(--surface);
             border-bottom: 1px solid var(--border);
-            padding: 1.5rem 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
+            padding: 1.25rem 2rem;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: var(--shadow);
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: saturate(180%) blur(8px);
         }
 
         .header-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 1280px;
+            max-width: 1240px;
             margin: 0 auto;
             width: 100%;
-        }
-
-        .logo-area h1 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            color: var(--text);
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-        }
-
-        .logo-area h1 span {
-            color: var(--accent);
-        }
-
-        .logo-area p {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            margin-top: 0.15rem;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
             gap: 1rem;
         }
 
-        .search-box {
-            position: relative;
-            width: 280px;
+        .logo-area { display: flex; flex-direction: column; gap: 0.2rem; }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
         }
+
+        .brand-mark {
+            width: 26px;
+            height: 26px;
+            flex: 0 0 auto;
+            display: block;
+            color: var(--accent);
+        }
+
+        .brand-name {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .brand-name em { font-style: normal; color: var(--accent); }
+
+        .tagline {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.01em;
+            padding-left: 36px;
+        }
+
+        .header-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+        .search-box { position: relative; width: 300px; }
 
         .search-box input {
             width: 100%;
-            padding: 0.5rem 0.75rem 0.5rem 2.25rem;
-            border-radius: 8px;
+            padding: 0.55rem 0.8rem 0.55rem 2.3rem;
+            border-radius: var(--radius);
             border: 1px solid var(--border);
             background-color: var(--bg);
             color: var(--text);
             font-size: 0.875rem;
+            font-family: inherit;
             outline: none;
             transition: var(--transition);
         }
 
+        .search-box input::placeholder { color: var(--text-muted); }
+
         .search-box input:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 2px rgba(15, 76, 92, 0.15);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
         }
 
         .search-box svg {
@@ -129,119 +158,226 @@
             left: 0.75rem;
             top: 50%;
             transform: translateY(-50%);
-            width: 16px;
-            height: 16px;
+            width: 16px; height: 16px;
             color: var(--text-muted);
+            pointer-events: none;
         }
 
         .theme-toggle {
             background: none;
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.5rem;
+            border-radius: var(--radius);
+            width: 42px; height: 42px;
             cursor: pointer;
             color: var(--text);
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             transition: var(--transition);
         }
 
-        .theme-toggle:hover {
-            border-color: var(--accent);
-            background-color: var(--bg);
-        }
+        .theme-toggle:hover { border-color: var(--accent); background-color: var(--surface-2); }
+        .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-        /* Sticky Navigation Tabs */
+        /* ---------- Navegação sticky ---------- */
         nav.tabs-nav {
             background-color: var(--surface);
             border-bottom: 1px solid var(--border);
             position: sticky;
-            top: 73px;
+            top: 68px;
             z-index: 90;
             padding: 0 2rem;
         }
 
         .tabs-container {
-            max-width: 1280px;
+            max-width: 1240px;
             margin: 0 auto;
             display: flex;
-            gap: 0.5rem;
+            gap: 0.25rem;
             overflow-x: auto;
             scrollbar-width: none;
         }
 
-        .tabs-container::-webkit-scrollbar {
-            display: none;
-        }
+        .tabs-container::-webkit-scrollbar { display: none; }
 
         .tab-btn {
             background: none;
             border: none;
-            padding: 0.85rem 1.25rem;
-            font-size: 0.9375rem;
+            padding: 0.9rem 1.1rem;
+            font-size: 0.9rem;
             font-weight: 500;
+            font-family: inherit;
             color: var(--text-muted);
             cursor: pointer;
             border-bottom: 2px solid transparent;
             white-space: nowrap;
             transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
         }
 
-        .tab-btn:hover {
-            color: var(--text);
-        }
+        .tab-btn:hover { color: var(--text); }
+        .tab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px 4px 0 0; }
 
         .tab-btn.active {
-            color: var(--accent);
+            color: var(--accent-ink);
             border-bottom-color: var(--accent);
             font-weight: 600;
         }
 
-        main {
-            max-width: 1280px;
-            margin: 2rem auto;
+        .tab-count {
+            font-size: 0.7rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            background: var(--surface-2);
+            color: var(--text-muted);
+            padding: 0.1rem 0.4rem;
+            border-radius: 999px;
+            line-height: 1.4;
+        }
+
+        .tab-btn.active .tab-count { background: var(--accent-soft); color: var(--accent-ink); }
+
+        /* ---------- Faixa de KPIs ---------- */
+        .kpi-strip {
+            max-width: 1240px;
+            margin: 1.5rem auto 0;
             padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
         }
 
-        .tab-content {
-            display: none;
+        .kpi {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem 1.15rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
         }
 
-        .tab-content.active {
-            display: block;
+        .kpi-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
         }
+
+        .kpi-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+            color: var(--text);
+            line-height: 1.1;
+        }
+
+        .kpi-value.accent { color: var(--accent-ink); }
+
+        /* ---------- Main / seções ---------- */
+        main { max-width: 1240px; margin: 2rem auto 0; padding: 0 2rem; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fade 0.25s ease; }
+
+        @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
         .section-header {
             margin-bottom: 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
         }
 
-        .section-header h2 {
-            font-size: 1.25rem;
-            font-weight: 600;
+        .section-header h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+
+        .section-header span { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+        /* ---------- Hero (destaque de capa) ---------- */
+        .hero {
+            position: relative;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            border-radius: 12px;
+            padding: 1.75rem 2rem;
+            margin-bottom: 1.75rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
         }
 
-        .section-header span {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            font-variant-numeric: tabular-nums;
+        .hero:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -18px rgba(15, 76, 92, 0.55); }
+        .hero:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 0.3rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.9rem;
         }
 
+        .hero-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            color: #FFFFFF;
+            margin-bottom: 0.6rem;
+            max-width: 46ch;
+        }
+
+        .hero-summary {
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.88);
+            max-width: 64ch;
+            margin-bottom: 1.1rem;
+        }
+
+        .hero-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            padding-top: 0.9rem;
+        }
+
+        .hero-source { font-size: 0.8rem; font-weight: 600; color: rgba(255, 255, 255, 0.92); }
+        .hero-cta { font-size: 0.82rem; font-weight: 600; color: #FFFFFF; display: inline-flex; align-items: center; gap: 0.35rem; }
+        .hero-cta svg { width: 14px; height: 14px; }
+
+        /* ---------- Grid e Cards ---------- */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.25rem;
         }
 
         .card {
             background-color: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.5rem;
-            box-shadow: var(--shadow);
+            border-radius: var(--radius);
+            padding: 1.35rem 1.4rem;
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -251,33 +387,32 @@
 
         .card:hover {
             border-color: var(--accent);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
         }
 
         .card-meta {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.75rem;
+            gap: 0.5rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.7rem;
             font-variant-numeric: tabular-nums;
         }
 
         .card-source {
-            font-weight: 600;
-            color: var(--accent);
+            font-weight: 700;
+            color: var(--accent-ink);
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        .card-title {
-            font-size: 1.05rem;
-            font-weight: 600;
-            line-height: 1.4;
-            margin-bottom: 0.75rem;
-        }
+        .card-title { font-size: 1.02rem; font-weight: 600; line-height: 1.4; margin-bottom: 0.65rem; }
 
         .card-title a {
             color: var(--text);
@@ -285,14 +420,12 @@
             transition: var(--transition);
         }
 
-        .card-title a:hover {
-            color: var(--accent);
-        }
+        .card-title a:hover { color: var(--accent-ink); }
 
         .card-summary {
-            font-size: 0.875rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.1rem;
             display: -webkit-box;
             -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
@@ -304,60 +437,80 @@
             justify-content: space-between;
             align-items: center;
             border-top: 1px solid var(--border);
-            padding-top: 0.75rem;
+            padding-top: 0.8rem;
             margin-top: auto;
+            gap: 0.5rem;
         }
 
         .tag {
-            background-color: var(--tag-bg);
-            color: var(--tag-text);
-            padding: 0.2rem 0.6rem;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.025em;
+            display: inline-block;
+            padding: 0.22rem 0.6rem;
+            border-radius: 5px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
             text-transform: uppercase;
+            line-height: 1.45;
         }
+
+        .tag-inovacao   { background: var(--tag-inov-bg); color: var(--tag-inov-fg); }
+        .tag-concessao  { background: var(--tag-conc-bg); color: var(--tag-conc-fg); }
+        .tag-regulacao  { background: var(--tag-reg-bg);  color: var(--tag-reg-fg); }
+        .tag-impacto    { background: var(--tag-imp-bg);  color: var(--tag-imp-fg); }
+        .tag-utilidade  { background: var(--tag-util-bg); color: var(--tag-util-fg); }
+
+        .card-footer time { font-size: 0.72rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
         .badge-paywall {
             background-color: var(--badge-paywall);
             color: var(--badge-paywall-text);
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
+            padding: 0.18rem 0.5rem;
+            border-radius: 5px;
             font-size: 0.65rem;
-            font-weight: 600;
+            font-weight: 700;
+            flex: 0 0 auto;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
         }
 
         footer.site-footer {
-            text-align: center;
-            margin-top: 4rem;
-            padding-top: 2rem;
+            max-width: 1240px;
+            margin: 4rem auto 0;
+            padding: 2rem 2rem 0;
             border-top: 1px solid var(--border);
+            text-align: center;
             color: var(--text-muted);
-            font-size: 0.8125rem;
+            font-size: 0.8rem;
         }
 
-        @media (max-width: 768px) {
-            .header-top {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1rem;
-            }
-            .search-box {
-                width: 100%;
-            }
-            .grid {
-                grid-template-columns: 1fr;
-            }
-            header {
-                padding: 1rem;
-            }
-            nav.tabs-nav {
-                padding: 0 1rem;
-            }
-            main {
-                padding: 0 1rem;
-            }
+        /* ---------- Responsivo ---------- */
+        @media (max-width: 900px) {
+            .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 760px) {
+            header { padding: 0.9rem 1rem; }
+            .header-top { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+            .search-box { width: 100%; }
+            .header-actions { width: 100%; }
+            nav.tabs-nav { padding: 0 1rem; top: 148px; }
+            .kpi-strip { padding: 0 1rem; gap: 0.75rem; }
+            main { padding: 0 1rem; }
+            .grid { grid-template-columns: 1fr; }
+            .hero { padding: 1.4rem 1.25rem; }
+            .hero-title { font-size: 1.3rem; }
+            .tagline { padding-left: 0; }
+            footer.site-footer { padding: 2rem 1rem 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
         }
     </style>
 </head>
@@ -366,38 +519,66 @@
     <header>
         <div class="header-top">
             <div class="logo-area">
-                <h1><span>⚡</span> Radar Modais</h1>
-                <p>Ecossistema Radar do Eixo / Pregão Matinal • Infraestrutura e Logística</p>
+                <a class="brand" href="#" aria-label="Radar Modais — início">
+                    <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Radar Modais">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M12 12 L18 6"></path>
+                        <circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    <span class="brand-name">Radar<em>Modais</em></span>
+                </a>
+                <span class="tagline">Inteligência em Infraestrutura e Logística</span>
             </div>
             <div class="header-actions">
                 <div class="search-box">
-                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    <input type="text" id="searchInput" placeholder="Buscar portos, aeroportos, rodovias..." onkeyup="filterNews()">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" id="searchInput" placeholder="Buscar portos, aeroportos, rodovias…" onkeyup="filterNews()" aria-label="Buscar notícias">
                 </div>
-                <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema">
-                    <svg id="themeIcon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">
+                    <svg id="themeIcon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                 </button>
             </div>
         </div>
     </header>
 
-    <nav class="tabs-nav">
+    <nav class="tabs-nav" aria-label="Editorias">
         <div class="tabs-container">
-            <button class="tab-btn active" onclick="switchTab('portos')">Portos</button>
-            <button class="tab-btn" onclick="switchTab('aeroportos')">Aeroportos</button>
-            <button class="tab-btn" onclick="switchTab('hidrovias')">Hidrovias</button>
-            <button class="tab-btn" onclick="switchTab('rodovias-ferrovias')">Rodovias & Ferrovias</button>
-            <button class="tab-btn" onclick="switchTab('regulacao-dou')">Regulação & DOU</button>
+            <button class="tab-btn active" onclick="switchTab('portos', event)">Portos <span class="tab-count" id="count-portos">0</span></button>
+            <button class="tab-btn" onclick="switchTab('aeroportos', event)">Aeroportos <span class="tab-count" id="count-aeroportos">0</span></button>
+            <button class="tab-btn" onclick="switchTab('hidrovias', event)">Hidrovias <span class="tab-count" id="count-hidrovias">0</span></button>
+            <button class="tab-btn" onclick="switchTab('rodovias-ferrovias', event)">Rodovias &amp; Ferrovias <span class="tab-count" id="count-rodovias-ferrovias">0</span></button>
+            <button class="tab-btn" onclick="switchTab('regulacao-dou', event)">Regulação &amp; DOU <span class="tab-count" id="count-regulacao-dou">0</span></button>
         </div>
     </nav>
+
+    <!-- Faixa executiva de KPIs -->
+    <section class="kpi-strip" aria-label="Indicadores desta edição">
+        <div class="kpi">
+            <span class="kpi-label">Itens aprovados</span>
+            <span class="kpi-value accent" id="kpiTotal">—</span>
+        </div>
+        <div class="kpi">
+            <span class="kpi-label">Fontes ativas</span>
+            <span class="kpi-value" id="kpiFontes">—</span>
+        </div>
+        <div class="kpi">
+            <span class="kpi-label">Eixo em destaque</span>
+            <span class="kpi-value" id="kpiEixo" style="font-size:1.05rem;">—</span>
+        </div>
+        <div class="kpi">
+            <span class="kpi-label">Atualizado</span>
+            <span class="kpi-value" id="kpiData" style="font-size:1.05rem;">—</span>
+        </div>
+    </section>
 
     <main>
         <!-- PORTOS -->
         <div id="tab-portos" class="tab-content active">
             <div class="section-header">
-                <h2>Portos & Terminais Marítimos</h2>
+                <h2>Portos &amp; Terminais Marítimos</h2>
                 <span>Atualizado em: <strong id="updateTimePortos">--/--/---- --:--</strong></span>
             </div>
+            <div id="hero-portos"></div>
             <div class="grid" id="grid-portos">
                 <!-- INJECTED_PORTOS -->
             </div>
@@ -406,9 +587,10 @@
         <!-- AEROPORTOS -->
         <div id="tab-aeroportos" class="tab-content">
             <div class="section-header">
-                <h2>Aeroportos & Aviação Civil</h2>
+                <h2>Aeroportos &amp; Aviação Civil</h2>
                 <span>Atualizado em: <strong id="updateTimeAeroportos">--/--/---- --:--</strong></span>
             </div>
+            <div id="hero-aeroportos"></div>
             <div class="grid" id="grid-aeroportos">
                 <!-- INJECTED_AEROPORTOS -->
             </div>
@@ -417,9 +599,10 @@
         <!-- HIDROVIAS -->
         <div id="tab-hidrovias" class="tab-content">
             <div class="section-header">
-                <h2>Hidrovias & Navegação Interior</h2>
+                <h2>Hidrovias &amp; Navegação Interior</h2>
                 <span>Atualizado em: <strong id="updateTimeHidrovias">--/--/---- --:--</strong></span>
             </div>
+            <div id="hero-hidrovias"></div>
             <div class="grid" id="grid-hidrovias">
                 <!-- INJECTED_HIDROVIAS -->
             </div>
@@ -428,9 +611,10 @@
         <!-- RODOVIAS & FERROVIAS -->
         <div id="tab-rodovias-ferrovias" class="tab-content">
             <div class="section-header">
-                <h2>Rodovias & Ferrovias (Ministério dos Transportes)</h2>
+                <h2>Rodovias &amp; Ferrovias (Ministério dos Transportes)</h2>
                 <span>Atualizado em: <strong id="updateTimeRodoviasFerrovias">--/--/---- --:--</strong></span>
             </div>
+            <div id="hero-rodovias-ferrovias"></div>
             <div class="grid" id="grid-rodovias-ferrovias">
                 <!-- INJECTED_RODOVIAS_FERROVIAS -->
             </div>
@@ -439,9 +623,10 @@
         <!-- REGULAÇÃO & DOU -->
         <div id="tab-regulacao-dou" class="tab-content">
             <div class="section-header">
-                <h2>Regulação, Editais & DOU</h2>
+                <h2>Regulação, Editais &amp; DOU</h2>
                 <span>Atualizado em: <strong id="updateTimeRegulacaoDou">--/--/---- --:--</strong></span>
             </div>
+            <div id="hero-regulacao-dou"></div>
             <div class="grid" id="grid-regulacao-dou">
                 <!-- INJECTED_REGULACAO_DOU -->
             </div>
@@ -449,50 +634,42 @@
     </main>
 
     <footer class="site-footer">
-        <p>Radar Modais • Ecossistema Radar do Eixo / Pregão Matinal • Desenvolvido para Inteligência Logística</p>
+        <p>Radar Modais • Inteligência em Infraestrutura e Logística</p>
+        <p style="margin-top:0.4rem;opacity:0.85;">Ecossistema Radar do Eixo • Pregão Matinal</p>
     </footer>
 
     <script>
-        function switchTab(tabId) {
+        function switchTab(tabId, ev) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            
             document.getElementById('tab-' + tabId).classList.add('active');
-            event.currentTarget.classList.add('active');
+            if (ev && ev.currentTarget) ev.currentTarget.classList.add('active');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function toggleTheme() {
             const body = document.body;
-            const currentTheme = body.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            body.setAttribute('data-theme', newTheme);
-            localStorage.setItem('radar_theme', newTheme);
+            const next = body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', next);
+            localStorage.setItem('radar_theme', next);
         }
 
-        // Load saved theme
         const savedTheme = localStorage.getItem('radar_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
 
-        // Client-side quick search
+        // Busca client-side (filtra cards e heroes)
         function filterNews() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const cards = document.querySelectorAll('.card');
-            
-            cards.forEach(card => {
-                const title = card.querySelector('.card-title').textContent.toLowerCase();
-                const summary = card.querySelector('.card-summary') ? card.querySelector('.card-summary').textContent.toLowerCase() : '';
-                const source = card.querySelector('.card-source').textContent.toLowerCase();
-                
-                if (title.includes(query) || summary.includes(query) || source.includes(query)) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
+            const q = document.getElementById('searchInput').value.toLowerCase().trim();
+            document.querySelectorAll('.card').forEach(card => {
+                const title = (card.querySelector('.card-title') || {}).textContent || '';
+                const summary = (card.querySelector('.card-summary') || {}).textContent || '';
+                const source = (card.querySelector('.card-source') || {}).textContent || '';
+                const hay = (title + ' ' + summary + ' ' + source).toLowerCase();
+                card.style.display = (q === '' || hay.includes(q)) ? 'flex' : 'none';
             });
         }
 
-        // Set update timestamps
+        // Timestamps
         const nowStr = new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
         ['updateTimePortos', 'updateTimeAeroportos', 'updateTimeHidrovias', 'updateTimeRodoviasFerrovias', 'updateTimeRegulacaoDou'].forEach(id => {
             const el = document.getElementById(id);

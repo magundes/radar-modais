@@ -452,6 +452,89 @@ def _esc(s):
     return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
+SUFIXO_FONTE = re.compile(r"\s+[-–—|]\s+")
+
+
+def _limpar_titulo(titulo, fonte=""):
+    """Remove sufixo duplicado de veículo no fim do título (' - UOL Notícias').
+
+    Procura o ÚLTIMO separador cujo trecho final casa com a fonte reportada,
+    para não cortar chamadas legítimas ('BR-262: edital sai terça').
+    """
+    titulo = (titulo or "").strip()
+    fn = _norm_titulo(fonte)
+    if not fn:
+        return titulo
+    # posições de separadores (da direita para a esquerda)
+    posicoes = [m.end() for m in SUFIXO_FONTE.finditer(titulo)]
+    for pos in reversed(posicoes):
+        sufixo = titulo[pos:].strip()
+        sf = _norm_titulo(sufixo)
+        if not sf:
+            continue
+        casa = (sf == fn or sf in fn or fn in sf)
+        if not casa:
+            p1 = sf.split()[0] if sf.split() else ""
+            p1f = fn.split()[0] if fn.split() else ""
+            casa = bool(p1 and p1f and p1 == p1f and len(p1) >= 4)
+        if casa:
+            return titulo[:pos].rstrip(" -–—|")
+    return titulo
+
+
+def _tag_classe(tag):
+    """Classe CSS da tag editorial (cores com contraste AA)."""
+    t = (tag or "").lower()
+    if "inov" in t:
+        return "tag-inovacao"
+    if "concess" in t:
+        return "tag-concessao"
+    if "regula" in t:
+        return "tag-regulacao"
+    if "impacto" in t:
+        return "tag-impacto"
+    return "tag-utilidade"
+
+
+def _card_html(item, com_hero=False):
+    badge = '<span class="badge-paywall">Assinante</span>' if item["paywall"] else ""
+    titulo = _esc(_limpar_titulo(item["titulo"], item.get("fonte", "")))
+    url = _esc(item["url"])
+    if com_hero:
+        resumo = item.get("resumo", "")
+        resumo_descr = f'<p class="hero-summary">{_esc(resumo)}</p>' if resumo else ""
+        return f"""
+            <a class="hero" href="{url}" target="_blank" rel="noopener">
+                <span class="hero-eyebrow">Destaque • {_esc(item['tag'])}</span>
+                <h3 class="hero-title">{titulo}</h3>
+                {resumo_descr}
+                <div class="hero-foot">
+                    <span class="hero-source">{_esc(item['fonte'])}</span>
+                    {badge}
+                    <span class="hero-cta">Ler matéria
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
+                    </span>
+                </div>
+            </a>
+        """
+    return f"""
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">{_esc(item['fonte'])}</span>
+                        {badge}
+                    </div>
+                    <h3 class="card-title"><a href="{url}" target="_blank" rel="noopener">{titulo}</a></h3>
+                    <p class="card-summary">{_esc(item.get('resumo', ''))}</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag {_tag_classe(item['tag'])}">{_esc(item['tag'])}</span>
+                    <time datetime="{datetime.now().strftime('%Y-%m-%d')}">{datetime.now().strftime('%d/%m/%Y')}</time>
+                </div>
+            </article>
+        """
+
+
 def gerar_html(noticias_filtradas):
     base_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "template_base.html")
     if not os.path.exists(base_path):
@@ -461,40 +544,44 @@ def gerar_html(noticias_filtradas):
     with open(base_path, "r", encoding="utf-8") as f:
         html = f.read()
 
-    grids = {
-        "portos": [], "aeroportos": [], "hidrovias": [],
-        "rodovias-ferrovias": [], "regulacao-dou": [],
-    }
+    # Ordena (score desc) e agrupa por aba.
+    ordenadas = sorted(noticias_filtradas, key=lambda x: x.get("score", 0), reverse=True)
+    por_cat = {"portos": [], "aeroportos": [], "hidrovias": [],
+               "rodovias-ferrovias": [], "regulacao-dou": []}
+    for it in ordenadas:
+        cat = it["categoria"] if it["categoria"] in por_cat else "regulacao-dou"
+        por_cat[cat].append(it)
 
-    for item in noticias_filtradas:
-        cat = item["categoria"]
-        badge = '<span class="badge-paywall">Assinante</span>' if item["paywall"] else ""
-        card = f"""
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">{_esc(item['fonte'])}</span>
-                        {badge}
-                    </div>
-                    <h3 class="card-title"><a href="{_esc(item['url'])}" target="_blank" rel="noopener">{_esc(item['titulo'])}</a></h3>
-                    <p class="card-summary">{_esc(item['resumo'])}</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag">{_esc(item['tag'])}</span>
-                    <time datetime="{datetime.now().strftime('%Y-%m-%d')}">{datetime.now().strftime('%d/%m/%Y')}</time>
-                </div>
-            </article>
-        """
-        if cat in grids:
-            grids[cat].append(card)
-        else:
-            grids["regulacao-dou"].append(card)
+    # Hero = maior score da aba; o resto vira card no grid.
+    for cat, itens in por_cat.items():
+        hero_html = ""
+        restantes = itens
+        if itens:
+            hero_html = _card_html(itens[0], com_hero=True)
+            restantes = itens[1:]
+        hero_html = hero_html
+        grid_html = "\n".join(_card_html(i) for i in restantes) if restantes else \
+            '<p class="empty-state">Nenhum item aprovado nesta editoria nesta coleta.</p>'
 
-    html = html.replace("<!-- INJECTED_PORTOS -->", "\n".join(grids["portos"]))
-    html = html.replace("<!-- INJECTED_AEROPORTOS -->", "\n".join(grids["aeroportos"]))
-    html = html.replace("<!-- INJECTED_HIDROVIAS -->", "\n".join(grids["hidrovias"]))
-    html = html.replace("<!-- INJECTED_RODOVIAS_FERROVIAS -->", "\n".join(grids["rodovias-ferrovias"]))
-    html = html.replace("<!-- INJECTED_REGULACAO_DOU -->", "\n".join(grids["regulacao-dou"]))
+        token = cat.upper().replace("-", "_")
+        html = html.replace(f"<!-- INJECTED_{token} -->", grid_html)
+        html = html.replace(f'<div id="hero-{cat}"></div>', f'<div id="hero-{cat}">{hero_html}</div>')
+        html = html.replace(f'id="count-{cat}">0<', f'id="count-{cat}">{len(itens)}<')
+
+    # Faixa de KPIs (valores reais medidos).
+    total = len(ordenadas)
+    fontes = len({i["fonte"] for i in ordenadas})
+    eixo_nome = max(por_cat, key=lambda c: len(por_cat[c])) if total else "—"
+    rotulo_eixo = {"portos": "Portos", "aeroportos": "Aeroportos",
+                   "hidrovias": "Hidrovias", "rodovias-ferrovias": "Rodovias & Ferrovias",
+                   "regulacao-dou": "Regulação & DOU"}.get(eixo_nome, eixo_nome)
+    data_br = datetime.now().strftime("%d/%m/%Y")
+    html = html.replace('id="kpiTotal">—<', f'id="kpiTotal">{total}<')
+    html = html.replace('id="kpiFontes">—<', f'id="kpiFontes">{fontes}<')
+    html = html.replace('id="kpiEixo" style="font-size:1.05rem;">—<',
+                        f'id="kpiEixo" style="font-size:1.05rem;">{_esc(rotulo_eixo)}<')
+    html = html.replace('id="kpiData" style="font-size:1.05rem;">—<',
+                        f'id="kpiData" style="font-size:1.05rem;">{data_br}<')
 
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
     with open(out, "w", encoding="utf-8") as f:
