@@ -568,27 +568,11 @@ def gerar_html(noticias_filtradas):
             restantes = itens[1:]
         hero_html = hero_html
         grid_html = "\n".join(_card_html(i) for i in restantes) if restantes else \
-            '<p class="empty-state">Nenhum item aprovado nesta editoria nesta coleta.</p>'
+            '<p class="empty-state">Sem novas movimentações críticas neste ciclo.</p>'
 
         token = cat.upper().replace("-", "_")
         html = html.replace(f"<!-- INJECTED_{token} -->", grid_html)
         html = html.replace(f'<div id="hero-{cat}"></div>', f'<div id="hero-{cat}">{hero_html}</div>')
-        html = html.replace(f'id="count-{cat}">0<', f'id="count-{cat}">{len(itens)}<')
-
-    # Faixa de KPIs (valores reais medidos).
-    total = len(ordenadas)
-    fontes = len({i["fonte"] for i in ordenadas})
-    eixo_nome = max(por_cat, key=lambda c: len(por_cat[c])) if total else "—"
-    rotulo_eixo = {"portos": "Portos", "aeroportos": "Aeroportos",
-                   "hidrovias": "Hidrovias", "rodovias-ferrovias": "Rodovias & Ferrovias",
-                   "regulacao-dou": "Regulação & DOU"}.get(eixo_nome, eixo_nome)
-    data_br = datetime.now().strftime("%d/%m/%Y")
-    html = html.replace('id="kpiTotal">—<', f'id="kpiTotal">{total}<')
-    html = html.replace('id="kpiFontes">—<', f'id="kpiFontes">{fontes}<')
-    html = html.replace('id="kpiEixo" style="font-size:1.05rem;">—<',
-                        f'id="kpiEixo" style="font-size:1.05rem;">{_esc(rotulo_eixo)}<')
-    html = html.replace('id="kpiData" style="font-size:1.05rem;">—<',
-                        f'id="kpiData" style="font-size:1.05rem;">{data_br}<')
 
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
     with open(out, "w", encoding="utf-8") as f:

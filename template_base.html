@@ -226,59 +226,6 @@
             font-weight: 600;
         }
 
-        .tab-count {
-            font-size: 0.7rem;
-            font-weight: 600;
-            font-variant-numeric: tabular-nums;
-            background: var(--surface-2);
-            color: var(--text-muted);
-            padding: 0.1rem 0.4rem;
-            border-radius: 999px;
-            line-height: 1.4;
-        }
-
-        .tab-btn.active .tab-count { background: var(--accent-soft); color: var(--accent-ink); }
-
-        /* ---------- Faixa de KPIs ---------- */
-        .kpi-strip {
-            max-width: 1240px;
-            margin: 1.5rem auto 0;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
-        }
-
-        .kpi {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1rem 1.15rem;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-        }
-
-        .kpi-label {
-            font-size: 0.72rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--text-muted);
-        }
-
-        .kpi-value {
-            font-size: 1.6rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            font-variant-numeric: tabular-nums;
-            color: var(--text);
-            line-height: 1.1;
-        }
-
-        .kpi-value.accent { color: var(--accent-ink); }
-
         /* ---------- Main / seções ---------- */
         main { max-width: 1240px; margin: 2rem auto 0; padding: 0 2rem; }
 
@@ -487,6 +434,9 @@
             padding: 2.5rem 1rem;
             color: var(--text-muted);
             font-size: 0.9rem;
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
         }
 
         footer.site-footer {
@@ -499,18 +449,29 @@
             font-size: 0.8rem;
         }
 
-        /* ---------- Responsivo ---------- */
-        @media (max-width: 900px) {
-            .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+        footer.site-footer .eco {
+            margin-top: 0.4rem;
         }
 
+        footer.site-footer .eco a {
+            color: var(--accent-ink);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        footer.site-footer .eco a:hover,
+        footer.site-footer .eco a:focus-visible {
+            border-bottom-color: var(--accent-ink);
+        }
+
+        /* ---------- Responsivo ---------- */
         @media (max-width: 760px) {
             header { padding: 0.9rem 1rem; }
             .header-top { flex-direction: column; align-items: stretch; gap: 0.75rem; }
             .search-box { width: 100%; }
             .header-actions { width: 100%; }
             nav.tabs-nav { padding: 0 1rem; top: 148px; }
-            .kpi-strip { padding: 0 1rem; gap: 0.75rem; }
             main { padding: 0 1rem; }
             .grid { grid-template-columns: 1fr; }
             .hero { padding: 1.4rem 1.25rem; }
@@ -553,33 +514,13 @@
 
     <nav class="tabs-nav" aria-label="Editorias">
         <div class="tabs-container">
-            <button class="tab-btn active" onclick="switchTab('portos', event)">Portos <span class="tab-count" id="count-portos">0</span></button>
-            <button class="tab-btn" onclick="switchTab('aeroportos', event)">Aeroportos <span class="tab-count" id="count-aeroportos">0</span></button>
-            <button class="tab-btn" onclick="switchTab('hidrovias', event)">Hidrovias <span class="tab-count" id="count-hidrovias">0</span></button>
-            <button class="tab-btn" onclick="switchTab('rodovias-ferrovias', event)">Rodovias &amp; Ferrovias <span class="tab-count" id="count-rodovias-ferrovias">0</span></button>
-            <button class="tab-btn" onclick="switchTab('regulacao-dou', event)">Regulação &amp; DOU <span class="tab-count" id="count-regulacao-dou">0</span></button>
+            <button class="tab-btn active" onclick="switchTab('portos', event)">Portos</button>
+            <button class="tab-btn" onclick="switchTab('aeroportos', event)">Aeroportos</button>
+            <button class="tab-btn" onclick="switchTab('hidrovias', event)">Hidrovias</button>
+            <button class="tab-btn" onclick="switchTab('rodovias-ferrovias', event)">Rodovias &amp; Ferrovias</button>
+            <button class="tab-btn" onclick="switchTab('regulacao-dou', event)">Regulação &amp; DOU</button>
         </div>
     </nav>
-
-    <!-- Faixa executiva de KPIs -->
-    <section class="kpi-strip" aria-label="Indicadores desta edição">
-        <div class="kpi">
-            <span class="kpi-label">Itens aprovados</span>
-            <span class="kpi-value accent" id="kpiTotal">—</span>
-        </div>
-        <div class="kpi">
-            <span class="kpi-label">Fontes ativas</span>
-            <span class="kpi-value" id="kpiFontes">—</span>
-        </div>
-        <div class="kpi">
-            <span class="kpi-label">Eixo em destaque</span>
-            <span class="kpi-value" id="kpiEixo" style="font-size:1.05rem;">—</span>
-        </div>
-        <div class="kpi">
-            <span class="kpi-label">Atualizado</span>
-            <span class="kpi-value" id="kpiData" style="font-size:1.05rem;">—</span>
-        </div>
-    </section>
 
     <main>
         <!-- PORTOS -->
@@ -645,7 +586,7 @@
 
     <footer class="site-footer">
         <p>Radar Modais • Inteligência em Infraestrutura e Logística</p>
-        <p style="margin-top:0.4rem;opacity:0.85;">Ecossistema Radar do Eixo • Pregão Matinal</p>
+        <p class="eco">Ecossistema <a href="https://radardoeixo.com.br" target="_blank" rel="noopener noreferrer">Radar do Eixo</a> • <a href="https://pregaomatinal.com.br" target="_blank" rel="noopener noreferrer">Pregão Matinal</a></p>
     </footer>
 
     <script>
