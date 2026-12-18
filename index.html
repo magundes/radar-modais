@@ -17,7 +17,7 @@
             --border: #E2E8F0;
             --accent: #0F4C5C;
             --accent-hover: #135D70;
-            --accent-ink: #0F4C5C;
+            --accent-ink: #235c4f;
             --accent-soft: #E6F1F4;
             --badge-paywall: #FEF3C7;
             --badge-paywall-text: #92400E;
@@ -41,10 +41,10 @@
             --text: #F1F5F9;
             --text-muted: #94A3B8;
             --border: #1E293B;
-            --accent: #14B8A6;
-            --accent-hover: #2DD4BF;
-            --accent-ink: #5EEAD4;
-            --accent-soft: #0F2E2A;
+            --accent: #3d8b7d;
+            --accent-hover: #4a9d8f;
+            --accent-ink: #8fc9bf;
+            --accent-soft: #12302c;
             --badge-paywall: #451A03;
             --badge-paywall-text: #FBBF24;
             --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
@@ -53,7 +53,7 @@
             --tag-inov-bg: #2E1065;  --tag-inov-fg: #C4B5FD;
             --tag-conc-bg: #1E3A8A;  --tag-conc-fg: #93C5FD;
             --tag-reg-bg:  #451A03;  --tag-reg-fg:  #FCD34D;
-            --tag-imp-bg:  #042F2E;  --tag-imp-fg:  #5EEAD4;
+            --tag-imp-bg:  #042F2E;  --tag-imp-fg:  #8fd0c2;
             --tag-util-bg: #1E293B;  --tag-util-fg: #CBD5E1;
         }
 
@@ -300,23 +300,32 @@
 
         .section-header span { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
-        /* ---------- Hero (destaque de capa) ---------- */
+        /* ---------- Hero (destaque de capa — sóbrio) ---------- */
         .hero {
             position: relative;
             display: block;
             text-decoration: none;
             color: inherit;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 3px solid #3b8275;
             border-radius: 12px;
             padding: 1.75rem 2rem;
             margin-bottom: 1.75rem;
             overflow: hidden;
-            box-shadow: var(--shadow-md);
+            box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.65);
             transition: var(--transition);
         }
 
-        .hero:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -18px rgba(15, 76, 92, 0.55); }
-        .hero:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+        [data-theme="dark"] .hero { background: #131b2b; }
+
+        .hero:hover {
+            transform: translateY(-2px);
+            border-left-color: #4a9d8f;
+            box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero:focus-visible { outline: 3px solid #3b8275; outline-offset: 3px; }
 
         .hero-eyebrow {
             display: inline-flex;
@@ -326,8 +335,9 @@
             font-weight: 700;
             letter-spacing: 0.09em;
             text-transform: uppercase;
-            color: #FFFFFF;
-            background: rgba(255, 255, 255, 0.16);
+            color: #cfe3df;
+            background: rgba(59, 130, 117, 0.18);
+            border: 1px solid rgba(59, 130, 117, 0.35);
             padding: 0.3rem 0.65rem;
             border-radius: 999px;
             margin-bottom: 0.9rem;
@@ -338,7 +348,7 @@
             font-weight: 800;
             letter-spacing: -0.02em;
             line-height: 1.25;
-            color: #FFFFFF;
+            color: #f1f5f9;
             margin-bottom: 0.6rem;
             max-width: 46ch;
         }
@@ -346,7 +356,7 @@
         .hero-summary {
             font-size: 0.95rem;
             line-height: 1.55;
-            color: rgba(255, 255, 255, 0.88);
+            color: #94a3b8;
             max-width: 64ch;
             margin-bottom: 1.1rem;
         }
@@ -357,12 +367,12 @@
             justify-content: space-between;
             gap: 1rem;
             flex-wrap: wrap;
-            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
             padding-top: 0.9rem;
         }
 
-        .hero-source { font-size: 0.8rem; font-weight: 600; color: rgba(255, 255, 255, 0.92); }
-        .hero-cta { font-size: 0.82rem; font-weight: 600; color: #FFFFFF; display: inline-flex; align-items: center; gap: 0.35rem; }
+        .hero-source { font-size: 0.8rem; font-weight: 600; color: #cbd5e1; }
+        .hero-cta { font-size: 0.82rem; font-weight: 600; color: #8fd0c2; display: inline-flex; align-items: center; gap: 0.35rem; }
         .hero-cta svg { width: 14px; height: 14px; }
 
         /* ---------- Grid e Cards ---------- */
@@ -543,11 +553,11 @@
 
     <nav class="tabs-nav" aria-label="Editorias">
         <div class="tabs-container">
-            <button class="tab-btn active" onclick="switchTab('portos', event)">Portos <span class="tab-count" id="count-portos">10</span></button>
-            <button class="tab-btn" onclick="switchTab('aeroportos', event)">Aeroportos <span class="tab-count" id="count-aeroportos">20</span></button>
-            <button class="tab-btn" onclick="switchTab('hidrovias', event)">Hidrovias <span class="tab-count" id="count-hidrovias">1</span></button>
-            <button class="tab-btn" onclick="switchTab('rodovias-ferrovias', event)">Rodovias &amp; Ferrovias <span class="tab-count" id="count-rodovias-ferrovias">17</span></button>
-            <button class="tab-btn" onclick="switchTab('regulacao-dou', event)">Regulação &amp; DOU <span class="tab-count" id="count-regulacao-dou">25</span></button>
+            <button class="tab-btn active" onclick="switchTab('portos', event)">Portos <span class="tab-count" id="count-portos">8</span></button>
+            <button class="tab-btn" onclick="switchTab('aeroportos', event)">Aeroportos <span class="tab-count" id="count-aeroportos">16</span></button>
+            <button class="tab-btn" onclick="switchTab('hidrovias', event)">Hidrovias <span class="tab-count" id="count-hidrovias">0</span></button>
+            <button class="tab-btn" onclick="switchTab('rodovias-ferrovias', event)">Rodovias &amp; Ferrovias <span class="tab-count" id="count-rodovias-ferrovias">22</span></button>
+            <button class="tab-btn" onclick="switchTab('regulacao-dou', event)">Regulação &amp; DOU <span class="tab-count" id="count-regulacao-dou">30</span></button>
         </div>
     </nav>
 
@@ -555,11 +565,11 @@
     <section class="kpi-strip" aria-label="Indicadores desta edição">
         <div class="kpi">
             <span class="kpi-label">Itens aprovados</span>
-            <span class="kpi-value accent" id="kpiTotal">73</span>
+            <span class="kpi-value accent" id="kpiTotal">76</span>
         </div>
         <div class="kpi">
             <span class="kpi-label">Fontes ativas</span>
-            <span class="kpi-value" id="kpiFontes">36</span>
+            <span class="kpi-value" id="kpiFontes">39</span>
         </div>
         <div class="kpi">
             <span class="kpi-label">Eixo em destaque</span>
@@ -597,62 +607,14 @@
             <article class="card">
                 <div>
                     <div class="card-meta">
-                        <span class="card-source">Portos e Navios</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://www.portosenavios.com.br/noticias/portos-e-logistica/terminal-da-ascensus-em-paranagua-projeta-fechar-2026-com-mais-de-200-mil-veiculos-e-preve-300-mil-em-2027" target="_blank" rel="noopener">Terminal da Ascensus em Paranaguá ultrapassa 200 mil veículos em 2026 e prevê 300 mil em 2027</a></h3>
-                    <p class="card-summary">O Terminal de Veículos Ascensus, no Porto de Paranaguá (PR), projeta fechar 2026 com mais de 200 mil veículos movimentados, somando importação e exportação, segundo comunicado divulgado em dezembro pelo Ascensus Group. A empresa calcula alta de 88% s…</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">Portos e Navios</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://www.portosenavios.com.br/noticias/ind-naval-e-offshore/enseada-amplia-perspectivas-com-autorizacao-para-operar-conteineres" target="_blank" rel="noopener">Enseada amplia perspectivas com autorização para operar contêineres</a></h3>
-                    <p class="card-summary">A Agência Nacional de Transportes Aquaviários (Antaq) autorizou a Enseada Indústria Naval a realizar operações de movimentação e armazenagem de cargas conteinerizadas em seu terminal de…Conteúdo…</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">Portos e Navios</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://www.portosenavios.com.br/noticias/portos-e-logistica/consorcio-vence-leilao-do-corredor-ferroviario-minas-rio-primeiro-chamamento-publico-do-pais" target="_blank" rel="noopener">Consórcio vence leilão do corredor ferroviário Minas-Rio, primeiro chamamento público do país</a></h3>
-                    <p class="card-summary">O Consórcio Logístico Integrado Minas Angra, formado pelas empresas Aliseo, Tpar e Raff Infra, venceu o leilão do Corredor Ferroviário Minas-Rio, realizado na quinta-feira (17) na B3, em São Paulo. Foi o primeiro chamamento público para autorização f…</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-concessao">CONCESSÃO</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
                         <span class="card-source">Diário do Porto</span>
                         
                     </div>
-                    <h3 class="card-title"><a href="https://diariodoporto.com.br/corredor-ferroviario-minas-rio-um-marco-para-a-integracao-logistica-e-o-desenvolvimento-do-sudeste/" target="_blank" rel="noopener">Corredor Ferroviário Minas-Rio: um marco para a integração logística e o desenvolvimento do Sudeste</a></h3>
-                    <p class="card-summary">Em artigo para o Diário do Porto, Wagner Victer diz que o corredor Minas-Rio será fundamental para o crescimento econômico do Sul Fluminense O post Corredor Ferroviário Minas-Rio: um marco para a integração logística e o desenvolvimento do Sudeste ap…</p>
+                    <h3 class="card-title"><a href="https://diariodoporto.com.br/albamar-abrigara-centro-cultural-do-sesc-e-restaurante-escola-do-senac/" target="_blank" rel="noopener">Albamar abrigará centro cultural do Sesc e restaurante-escola do Senac</a></h3>
+                    <p class="card-summary">Imóvel histórico da Praça XV, no Centro do Rio, o antigo Albamar foi arrematado pela Confederação Nacional do Comércio (CNC) por R$ 4,9 milhões em leilão do Rioprevidência O post Albamar abrigará centro cultural do Sesc e restaurante-escola do Senac …</p>
                 </div>
                 <div class="card-footer">
-                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
+                    <span class="tag tag-concessao">CONCESSÃO</span>
                     <time datetime="2026-12-18">18/12/2026</time>
                 </div>
             </article>
@@ -666,6 +628,22 @@
                     </div>
                     <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxOa2t3Nng0N0tlMGJEY2VyWm9zS1R0TmtfdlF6elg5ODZ4R2JLMDBpbE9ZVXRxMUpNQjFkR0FaaHBmakNVSDI3M1dVUEJHQzBMeGxJQ0NUc1RRUDZ5WUJ3a1ROTDQxdXRSY0cxOHNXYldpRXZuQmFoTVBUUW5iVHplZkNqeEtOZ1NMempFcEhLYzF2Q3JzblBuUmFkTVNJZXcwcEtHM0RKZEwzSUpWelAwX0ZaQWJqQk01aWREaldEVFhLNEttdGRkNS05bmxyaFZpdWUtMS1LLUxCd0VNMlRzanVEc0NOSVFHT0VF?oc=5" target="_blank" rel="noopener">Codeba: nova contratação de dragagem busca preservar operações no Porto de Itajaí</a></h3>
                     <p class="card-summary">Codeba: nova contratação de dragagem busca preservar operações no Porto de Itajaí &amp;nbsp;&amp;nbsp; UOL Notícias</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">DatamarNews</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxPTjNNVUxlZVFDSHdfYjNCWU9SNHo3Vy1ydHBhSi1CMDNZdWg1a21EbU42Y3NTZVhrSm5VRWFSS2V5R1pxZDRhSGUzTHUxNE9pUnBTQTV5cDVESHBLZXdueWpTM0d5RWVhSDZtTUZOVGZRck1jNmcweGRRNkhwOE9MYlNQYnlRd0pqelYyMVk3ek1CVkxtakZSaHIzUnAtNFJYeTFRZVYxaHJsYkNVRlgzaDNfaUVqeDhBRVNjNHVRMl9ZdmlkdW5JY3ZPVzdUTnp4eUdV?oc=5" target="_blank" rel="noopener">CMA CGM e Porto de Los Angeles planejam investir US$ 1 bilhão na ampliação de terminal de contêineres</a></h3>
+                    <p class="card-summary">CMA CGM e Porto de Los Angeles planejam investir US$ 1 bilhão na ampliação de terminal de contêineres &amp;nbsp;&amp;nbsp; DatamarNews</p>
                 </div>
                 <div class="card-footer">
                     <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
@@ -709,22 +687,6 @@
             <article class="card">
                 <div>
                     <div class="card-meta">
-                        <span class="card-source">Governo Federal</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxQQ2hndWlVRUxZVmJEYnhVbnZiQ3prS1c2ZkRXZEg2d0ZQVnV6VnhlMFI2OXdBdXRiaGNwZEEwRGd6eGNrNHZiX2w3czU3ZFhReERSblRhWHJ0X2JXam1heFgteFNMQ0pKUmRxenptenFXQkhwUGVSM0xFMTQ2LTh1Ri11dFFlaDV4UTh4bFZjdUR1ZE5kLU1fcGRjVDFYTjJRdDZWUkdfRzVGRXZkMXR4QlRpVjNLa2hVZ3RoeFp4cmQ0RlVia2Q0cGFtelp2a0dpclhmMGxn?oc=5" target="_blank" rel="noopener">ANTAQ realiza 907 fiscalizações em portos e serviços de navegação em 2026</a></h3>
-                    <p class="card-summary">ANTAQ realiza 907 fiscalizações em portos e serviços de navegação em 2026 &amp;nbsp;&amp;nbsp; Governo Federal</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-utilidade">UTILIDADE PÚBLICA</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
                         <span class="card-source">Jornal Portuário</span>
                         
                     </div>
@@ -733,6 +695,22 @@
                 </div>
                 <div class="card-footer">
                     <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">CNN Brasil</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNOGFvekdyeTZraEtwUi1rWko1NWZDOGRMa1YwQWw2WU5tNzNzcUtHNXNmODNVbDhKdFo3SU9Pd1N2dWxOZi16Wk9wUkJGZ0dUZWNSeXFrYkNkaUJRWGRIYV9FVXBJNmNMZDJzMmpyMTZHTXJyc0w5eWpyZ2NxZkVfdVZLMXdfZmxKQnB2emo0QmFGd2V6M1B1OEYtd0I5cG5HeDUtRHJRQnBvSjR2YU5N?oc=5" target="_blank" rel="noopener">Primeiro leilão de ferrovias em cinco anos é vencido por empresa portuária</a></h3>
+                    <p class="card-summary">Primeiro leilão de ferrovias em cinco anos é vencido por empresa portuária &amp;nbsp;&amp;nbsp; CNN Brasil</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-concessao">CONCESSÃO</span>
                     <time datetime="2026-12-18">18/12/2026</time>
                 </div>
             </article>
@@ -747,12 +725,12 @@
                 <span>Atualizado em: <strong id="updateTimeAeroportos">--/--/---- --:--</strong></span>
             </div>
             <div id="hero-aeroportos">
-            <a class="hero" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9iRWV2SWs0YTdvc2lTenRPLXRlX0tZU1JmSXdsN3hlU05zeHRJQm1wdEJBdTdYZGlBTXRoTWo1dWo5VjNHWGZIbWNlTTdqTmdXc1JaWlN5UWJoYllNUnJqNDY1NzhEQQ?oc=5" target="_blank" rel="noopener">
-                <span class="hero-eyebrow">Destaque • INOVAÇÃO</span>
-                <h3 class="hero-title">Regulamentação dos eVTOLs: presidente da ANAC defende cautela antes das operações</h3>
-                <p class="hero-summary">Regulamentação dos eVTOLs: presidente da ANAC defende cautela antes das operações &amp;nbsp;&amp;nbsp; AeroJota</p>
+            <a class="hero" href="https://aeromagazine.uol.com.br/artigo/inframerica-assume-dez-aeroportos-regionais-leilao-brasilia.html" target="_blank" rel="noopener">
+                <span class="hero-eyebrow">Destaque • CONCESSÃO</span>
+                <h3 class="hero-title">Inframerica ficará no controle do aeroporto de Brasília até 2037</h3>
+                <p class="hero-summary">Inframerica vence leilão de repactuação da concessão de Brasília e assume dez aeroportos regionais, com R$ 2,1 bilhões em investimentos até 2037</p>
                 <div class="hero-foot">
-                    <span class="hero-source">AeroJota</span>
+                    <span class="hero-source">Aero Magazine</span>
                     
                     <span class="hero-cta">Ler matéria
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
@@ -765,91 +743,11 @@
             <article class="card">
                 <div>
                     <div class="card-meta">
-                        <span class="card-source">Governo Federal</span>
+                        <span class="card-source">G1 Economia</span>
                         
                     </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxOa2lLQUlTdjMzSDdXVENwM2JJZnVtZXlGdWhla04wWC1YT3piSVNRb2NMeUN6Q28xU2Q3cUQtNHM5VnN0YzVMLU81TWg5aWxhQU5sU0FmYXdhQWFES2ZVOVdXWnd3c3JrUGsyNmFpbWhvRnJhNWFFMjJjN1RHVkdvaUFyLWIzeXQ5a3hidjF6OWtFX2FxdzhyNHd1ZVlrMDd1S3BEQzlVbnNaZ2tQN1FiYUd0TmpFc0Q2VDFBUg?oc=5" target="_blank" rel="noopener">Anac discute relatório final da 1ª fase do sandbox regulatório de vertiporto</a></h3>
-                    <p class="card-summary">Anac discute relatório final da 1ª fase do sandbox regulatório de vertiporto &amp;nbsp;&amp;nbsp; Governo Federal</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-inovacao">INOVAÇÃO</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">Agência iNFRA</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOUHktT3Q4TXVBOXBXaGRpcEh3TWZOb1Jlc3AyZUZTbmkwN3NhRndqRGxpNklUV1FGNkNfMnlVMkZqejZQWXM0MlZvbWhubXZ6ZkpuTDhtTndqZHlEcnFtZTZiMVRyMmN6ZHllMVRnaEJaTHRTUnphaldEYTFneFY4aUVKMHhwZG5hZzY4RWhYYW9TNnBvWUV1MjRRMUZEUTZ4SHc?oc=5" target="_blank" rel="noopener">Política para eVTOLs sai em 2027, com operações previstas em dois anos</a></h3>
-                    <p class="card-summary">Política para eVTOLs sai em 2027, com operações previstas em dois anos &amp;nbsp;&amp;nbsp; Agência iNFRA</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-inovacao">INOVAÇÃO</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">Bloomberg Línea Brasil</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQU1BTSUZOOXJUT1ZUMGdFV2dYamY3dU9HWnlxTHRmNXZMZXRTNGVGM0JMZ2dXR1RROTB0cUZNX29lZm9TQ3BidWI2Si00clZhR1gwOW5uMzVIcDVTMmN6UVc2QmI4ajhrUUVQSnVhU0hfQmFSeTBSRjlOWkk3dk42NkEwYV9DM053cXlWWUd6ZlNRNUptcHFFMlk0TzdwLXVBS2dfdTRBSUZPVFNhdmhCaTRlQThSOEJNbUdR0gHPAUFVX3lxTE1ldFFvckVrakY3QjR4NjlXUU10RlV4TkhFZFBhMFZVTnItRl9iY1VMZXVaMzJQMlFoUTMyNThEMG0tanBfVEREQm9mSlpKQ2JoTUQyZGZtUGQwUlNuQ1B3d1hRYmlsd2Q2NXdzQVl3N1BsQWN6YnU4amE0SHUxR0dudC1RNlU5VEtPeTB5RUNfblVpdThSTUtTZEl0UzJIQzJ3Y0thZmU2NzMzQXc5SXo3dmhPZUdYYzItZnNqcUhCMTRvckxyVUVRMDlmaHhyOA?oc=5" target="_blank" rel="noopener">Rival da Eve, Joby aposta em Dubai para decolar em 2027 com seus ‘carros voadores’</a></h3>
-                    <p class="card-summary">Rival da Eve, Joby aposta em Dubai para decolar em 2027 com seus ‘carros voadores’ &amp;nbsp;&amp;nbsp; Bloomberg Línea Brasil</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-inovacao">INOVAÇÃO</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">R7</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxNdVM5QVl5dzlxN0FuV1ZxSDVLUlE5MzNFRWxKbWxwNERDaE4tUUdoUzhKaDRmTmhnUktmLUhLMktzek9jZUFxRDhpdFo5LUpkMWROSkdlVnQ5bEc5ZGluS1ZCRElKczd0WGh0R0tyU01MRUtuSktyU1A5dXlCYWlndVRxOUpJWlY5SzU2WURlWmduZUtrVkdWalkwc3g2QmNzS2oyRDZfSTJmTGpZNk5mUC1YN19HYnZNOEdub3dWUThGWjNrZTZHMDNLX0E0R2VHZFZhbWZmLVBmWEpSVlBXTGk0Vy1oQTBFbjZN?oc=5" target="_blank" rel="noopener">Eve Air Mobility destaca protagonismo do Brasil no desenvolvimento da Mobilidade Aérea Avançada</a></h3>
-                    <p class="card-summary">Eve Air Mobility destaca protagonismo do Brasil no desenvolvimento da Mobilidade Aérea Avançada &amp;nbsp;&amp;nbsp; R7</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-inovacao">INOVAÇÃO</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">Aeroflap</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://www.aeroflap.com.br/aeroporto-de-guarulhos-suspendera-recebimento-de-cargas-por-cinco-dias-devido-ao-alto-volume-de-importacoes/" target="_blank" rel="noopener">Aeroporto de Guarulhos suspenderá recebimento de cargas por cinco dias devido ao alto volume de importações</a></h3>
-                    <p class="card-summary">A GRU Airport, concessionária responsável pelo Aeroporto Internacional de São Paulo, em Guarulhos, suspenderá temporariamente o recebimento de novas cargas no Terminal de Cargas (TECA) a partir da próxima segunda-feira, 7 de dezembro de 2026, à 0h. A…</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">Aero Magazine</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://aeromagazine.uol.com.br/artigo/inframerica-assume-dez-aeroportos-regionais-leilao-brasilia.html" target="_blank" rel="noopener">Inframerica ficará no controle do aeroporto de Brasília até 2037</a></h3>
-                    <p class="card-summary">Inframerica vence leilão de repactuação da concessão de Brasília e assume dez aeroportos regionais, com R$ 2,1 bilhões em investimentos até 2037</p>
+                    <h3 class="card-title"><a href="https://g1.globo.com/df/distrito-federal/noticia/2026/12/17/inframerica-da-unico-lance-vence-leilao-e-mantem-administracao-do-aeroporto-de-brasilia.ghtml" target="_blank" rel="noopener">Inframerica dá único lance, vence leilão e mantém administração do Aeroporto de Brasília</a></h3>
+                    <p class="card-summary">Vista aérea do Aeroporto de Brasília Bento Viana/Inframerica A Inframerica, atual administradora do Aeroporto Internacional de Brasília — Presidente Juscelino Kubitschek, venceu nesta quinta-feira (17) o leilão para a renegociação do contrato de conc…</p>
                 </div>
                 <div class="card-footer">
                     <span class="tag tag-concessao">CONCESSÃO</span>
@@ -877,14 +775,14 @@
             <article class="card">
                 <div>
                     <div class="card-meta">
-                        <span class="card-source">Aero Magazine</span>
+                        <span class="card-source">InfoMoney</span>
                         
                     </div>
-                    <h3 class="card-title"><a href="https://aeromagazine.uol.com.br/artigo/anac-prorroga-consulta-slots-aeroporto-congonhas-2027.html" target="_blank" rel="noopener">ANAC prorroga consulta sobre slots no aeroporto de Congonhas</a></h3>
-                    <p class="card-summary">ANAC prorroga até 26 de fevereiro de 2027 a consulta sobre critérios de alocação de slots e acesso de novas companhias aéreas no aeroporto de Congonhas</p>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQLW1zUExYVUZrZE1kR1R6OThSS0xhSC1UUDVmOEt5eDRIZ09HbVktZFdoOUlCY09PQjd6TmV4V2VQd2V6dVUtNlRfZDJQRjNNQlRMMTgzVXpEaG1PSno2QjFVRWNUc0dCcTZKamJJR3d6R3JkUTJJQzE0RUxQcTUwQ3BWMDhKcVA5STVXdDRuWDd5Z1NPNmFaNDhhSnFaTWMtMTRXTzFTTEx3ZFdUZ211a9IBtgFBVV95cUxQYjZlN3pTaHc5SWZpM2g4RXpPdHdQN1gtb2tDZk94cEZlX2ZLMERTVzZ3UzdOUDVjQ3RNMVJVR213V2hLN1c2eTgtZzhtT2YzMWw4TEEzZmVIQU5LSWluYkViQk1jVUp5SzBJbGxMdjlKcnRreG1ZNVRsWjA1SlRkM0tuNUQ3czE4V2RxSk4zaFpGR2loYzBPZmNzQlViVjh3Y1BPN1F0ZVZlVGNhemhWcjZibkR3Zw?oc=5" target="_blank" rel="noopener">Inframerica vence sozinha leilão de repactuação de aeroporto de Brasília</a></h3>
+                    <p class="card-summary">Inframerica vence sozinha leilão de repactuação de aeroporto de Brasília &amp;nbsp;&amp;nbsp; InfoMoney</p>
                 </div>
                 <div class="card-footer">
-                    <span class="tag tag-utilidade">UTILIDADE PÚBLICA</span>
+                    <span class="tag tag-concessao">CONCESSÃO</span>
                     <time datetime="2026-12-18">18/12/2026</time>
                 </div>
             </article>
@@ -1037,14 +935,14 @@
             <article class="card">
                 <div>
                     <div class="card-meta">
-                        <span class="card-source">G1</span>
+                        <span class="card-source">O GLOBO</span>
                         
                     </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxQM3dDZTMxdDJDZnNVaVZtT25uTjJmdnpMelNzRW40YWNvRF95TlB3TXBMeTk4REpOVkhFUVE4V3FaaFFvd3FnVUhZSVNfVHRKbHN3ZjBPa2hZc3A3VllIOWkzT3J6MWh6WHZDUjZzVUpoaXQ0OG9RMHlPcHk4b3FVSXVubWwxN0h4cUMwdUhWQVZ4MmRwbHY4ZWo1WnF5ekUtZ2hDUjA4VE9xUXV6dThZdkxyVmNVbDDSAcYBQVVfeXFMT0RqZkZ5TVZYWXpCZG8waVRYY21Pd2JfZEtiQTR4WEhTUlVlZ3pHazNDVUNULXBCTmNDQ2VSTjhhQVVCSElrX1hfbGs4ZHZVUE5LZS04Z3BMdmwtVDl1bjVxdU9iZ1hDVF94dWRiOHBrTlBiR2NhZzRnX0dsYVVaMFpuVXZlaWkyem50TzRZZEpIc2QzSDl4OW5lYUxJVlN2QlN3alZCRlJqa2ZPUjlUSTBNOFp5ZGJwNUozZTNveEJsNmwzUGNn?oc=5" target="_blank" rel="noopener">Cobra de 1,5 metro invade pista do aeroporto em Anápolis; vídeo</a></h3>
-                    <p class="card-summary">Cobra de 1,5 metro invade pista do aeroporto em Anápolis; vídeo &amp;nbsp;&amp;nbsp; G1</p>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxONGpxRGx4R2VCN0NsTXZNckNqaFlzMDRCTGxpc192eUJlZjR3TUlsOU1NRlBjOGxuX1NUT0t6dFlKMm40LTh2ekd2TEsyOGtKRUNJU0F6dkVCVVBMYUtKU0hpQWhiNzZJWGo5TmlWdUVsR25fc0hTQUxnRGpzUjdMWTZFb2hHaUoyNFl2aHNQbGJDNF96cDN5clFsdjVnVU1nemFLSDFWT1h1WnhqTGVxOUFDenRqcWNUSDdtaU4yX3VMUdIB0AFBVV95cUxNS0RHMzJuRkhHcVg0elkxLUhBM2dxcWhwaDUwVExDQVZCM25KR1RPX0FGNjBXajZJQVRTNFZYZ3IxYklqdUQwLTRQbGlSQ2FVQzR1RC16TjdMODFhMWtadkFreUtKNTg4dkRXWkI0eWdGb21TQVE5cFE2X1lyZ3FrT01VMWFYMEtIQkZmNWNMMERVM2tTZnNWSUNMMzBFai04OHB2aUw0Yl8xTm5kWWIwRDBtWUdjdVM2S3hta2tyZmRLUlRjUFZkXzlReGk4cjdS?oc=5" target="_blank" rel="noopener">Aeroporto de Brasília vai a leilão hoje com apenas um interessado</a></h3>
+                    <p class="card-summary">Aeroporto de Brasília vai a leilão hoje com apenas um interessado &amp;nbsp;&amp;nbsp; O GLOBO</p>
                 </div>
                 <div class="card-footer">
-                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
+                    <span class="tag tag-concessao">CONCESSÃO</span>
                     <time datetime="2026-12-18">18/12/2026</time>
                 </div>
             </article>
@@ -1053,14 +951,30 @@
             <article class="card">
                 <div>
                     <div class="card-meta">
-                        <span class="card-source">Brasil 247</span>
+                        <span class="card-source">Agência iNFRA</span>
                         
                     </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxOcEcwSXVqRWFJWmZQVXk0cnRWc3FvM2Nyclo5OVFmVU5DMVNuWElfOXZkY0dqT0hQRklDenZDTFRjRFN6M1NkNWVqZFJYOU1SLVhPUEl2SmczX3EtcU1YRTlyaE5oMEZ0TDhuemJONkNtdUhPcVB3WXh6VUNEUGJFSm1ZSFVES2Zld1dxQl94R21nZ2RCS2loZmZ4MktMQQ?oc=5" target="_blank" rel="noopener">Alencar Santana propõe postos da Anac em aeroportos brasileiros</a></h3>
-                    <p class="card-summary">Alencar Santana propõe postos da Anac em aeroportos brasileiros &amp;nbsp;&amp;nbsp; Brasil 247</p>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNUlpSRnE3alE4VDRweG5lWUhYVUtEMVpFbWUyWU1GMEZiaHZ1bHZqazNCUERTWlBnenRlVlVZNEc5cDNzTGxtMjVWRVQxOElsdlZHZ3EtbXExZFcyUmJFTFF4QzFjNVFnZW1SWXJTa2xPWVA0WEFPS2QyQnF2b0IyV0xycVBQRm0zSFVoaVRlNkduM2tWVjIyUmlxbUFMMURGdS1F?oc=5" target="_blank" rel="noopener">Leilão confirma manutenção da Inframerica no Aeroporto de BSB até 2037</a></h3>
+                    <p class="card-summary">Leilão confirma manutenção da Inframerica no Aeroporto de BSB até 2037 &amp;nbsp;&amp;nbsp; Agência iNFRA</p>
                 </div>
                 <div class="card-footer">
-                    <span class="tag tag-utilidade">UTILIDADE PÚBLICA</span>
+                    <span class="tag tag-concessao">CONCESSÃO</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Poder360</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNeU5qYnhSSlRWN2NRMmhVR3Z1N3Z2SzVKelpHcU4yd19nTkZBU1FHMGpRVG53YWFjcWVibXc3Vjg1cFF2a010TklWdndxMzhGRzFSLUhIdjNJUjhXbDFUUlVHYmtvZzRwX1Jjd2ZNYXRuSzJuYmJEY0p4OG1BUGRMRExpQWZsQVBVaVdmUXR5TVNsbWVVdTF4UHlheWQ4T2c?oc=5" target="_blank" rel="noopener">Leilões de ferrovia e aeroporto recebem uma proposta cada</a></h3>
+                    <p class="card-summary">Leilões de ferrovia e aeroporto recebem uma proposta cada &amp;nbsp;&amp;nbsp; Poder360</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
                     <time datetime="2026-12-18">18/12/2026</time>
                 </div>
             </article>
@@ -1074,20 +988,7 @@
                 <h2>Hidrovias &amp; Navegação Interior</h2>
                 <span>Atualizado em: <strong id="updateTimeHidrovias">--/--/---- --:--</strong></span>
             </div>
-            <div id="hero-hidrovias">
-            <a class="hero" href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxNeDc5Vmo5UUdFeHQwZjg4XzBtSkNUQXdYUDZnQkdzcmI3NlAzUWdkcE8wcnI3YmNqdFNZTkd6Ty1VTFE2UFJOdmR5UWRRUXJSb3E2VE80alhIdElVUUhaa1U1ZUN3QlozOWY4dThGdHk3a05IVHZPaXVBQk5weUJ4R3ItVS1wZDNBemJWbHB0Y3MxUzhXSlF6VF96U2dsUm5mazJYQkExQzNzOWN5Ul95YmJxV1RuSExvdDRTdlFiUUE1VF8zcGthNUYzc2dTdjgxc2c?oc=5" target="_blank" rel="noopener">
-                <span class="hero-eyebrow">Destaque • REGULAÇÃO</span>
-                <h3 class="hero-title">Comissão aprova projeto que proíbe afretamento de embarcação estrangeira em hidrovia nacional</h3>
-                <p class="hero-summary">Comissão aprova projeto que proíbe afretamento de embarcação estrangeira em hidrovia nacional &amp;nbsp;&amp;nbsp; Portal da Câmara dos Deputados</p>
-                <div class="hero-foot">
-                    <span class="hero-source">Portal da Câmara dos Deputados</span>
-                    
-                    <span class="hero-cta">Ler matéria
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
-                    </span>
-                </div>
-            </a>
-        </div>
+            <div id="hero-hidrovias"></div>
             <div class="grid" id="grid-hidrovias">
                 <p class="empty-state">Nenhum item aprovado nesta editoria nesta coleta.</p>
             </div>
@@ -1100,12 +1001,12 @@
                 <span>Atualizado em: <strong id="updateTimeRodoviasFerrovias">--/--/---- --:--</strong></span>
             </div>
             <div id="hero-rodovias-ferrovias">
-            <a class="hero" href="https://g1.globo.com/df/distrito-federal/noticia/2026/12/17/inframerica-da-unico-lance-vence-leilao-e-mantem-administracao-do-aeroporto-de-brasilia.ghtml" target="_blank" rel="noopener">
+            <a class="hero" href="https://www.portosenavios.com.br/noticias/portos-e-logistica/consorcio-vence-leilao-do-corredor-ferroviario-minas-rio-primeiro-chamamento-publico-do-pais" target="_blank" rel="noopener">
                 <span class="hero-eyebrow">Destaque • CONCESSÃO</span>
-                <h3 class="hero-title">Inframerica dá único lance, vence leilão e mantém administração do Aeroporto de Brasília</h3>
-                <p class="hero-summary">Vista aérea do Aeroporto de Brasília Bento Viana/Inframerica A Inframerica, atual administradora do Aeroporto Internacional de Brasília — Presidente Juscelino Kubitschek, venceu nesta quinta-feira (17) o leilão para a renegociação do contrato de conc…</p>
+                <h3 class="hero-title">Consórcio vence leilão do corredor ferroviário Minas-Rio, primeiro chamamento público do país</h3>
+                <p class="hero-summary">O Consórcio Logístico Integrado Minas Angra, formado pelas empresas Aliseo, Tpar e Raff Infra, venceu o leilão do Corredor Ferroviário Minas-Rio, realizado na quinta-feira (17) na B3, em São Paulo. Foi o primeiro chamamento público para autorização f…</p>
                 <div class="hero-foot">
-                    <span class="hero-source">G1 Economia</span>
+                    <span class="hero-source">Portos e Navios</span>
                     
                     <span class="hero-cta">Ler matéria
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
@@ -1115,6 +1016,22 @@
         </div>
             <div class="grid" id="grid-rodovias-ferrovias">
                 
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Diário do Porto</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://diariodoporto.com.br/corredor-ferroviario-minas-rio-um-marco-para-a-integracao-logistica-e-o-desenvolvimento-do-sudeste/" target="_blank" rel="noopener">Corredor Ferroviário Minas-Rio: um marco para a integração logística e o desenvolvimento do Sudeste</a></h3>
+                    <p class="card-summary">Em artigo para o Diário do Porto, Wagner Victer diz que o corredor Minas-Rio será fundamental para o crescimento econômico do Sul Fluminense O post Corredor Ferroviário Minas-Rio: um marco para a integração logística e o desenvolvimento do Sudeste ap…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
             <article class="card">
                 <div>
                     <div class="card-meta">
@@ -1198,14 +1115,46 @@
             <article class="card">
                 <div>
                     <div class="card-meta">
-                        <span class="card-source">Portal da Câmara dos Deputados</span>
+                        <span class="card-source">NSC Total</span>
                         
                     </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdlBTZzJXQzBDSlpPWlJtUGNLZjNqVk9LbHVCN0lSdTgzYVBmQUJUSlBad1U3TzhfWW1mekVlQ2QwOVZHTXU1OHZFWkM4OEozYkVTUjFXQTBpamNWTkp4WUhlSWU5R2U2bk5RVTRNWWJZUnZmanNpLUxGUzNZQk1DYnVObjVVX05nZURrRmRBVWthTC1mU19nR195akw4a2taaVdneXNVVVJ6WkY1alp1OVNsektkNXNYYzFn?oc=5" target="_blank" rel="noopener">Comissão aprova projeto que federaliza trecho da rodovia TO-080 no Tocantins</a></h3>
-                    <p class="card-summary">Comissão aprova projeto que federaliza trecho da rodovia TO-080 no Tocantins &amp;nbsp;&amp;nbsp; Portal da Câmara dos Deputados</p>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxPRDVjTk9rcjB2S0ZHa2pWazlkM1JDMFNHT1FKZXhCcjlHQk5uWi1Ha19MN0lGdDNQV2RIN1JBVllxWmFPMm1MVHdVbkJzbnMzT0Z5aUhsNGdqcVBwZGQzLUpUMkJZTUJEQVVVaVprZXQwR1FWeVd3Nm9RX2NzZTFzN2twT2xqTlR6ZVFhTnlDemVmMGQ3N1Fka1d0bXZEeXU5YTN4WDJjYklKcEVlUE9tX2cyQjV2bUpZck43UlJBTjlzMkx1NzFvb2E5WjlidE9rQnRzOUlzNGxxMTFtbHF2OUJRb29YVHNyYW1F?oc=5" target="_blank" rel="noopener">Ferrovia de 733 km vai a leilão por apenas R$ 1 após estudo apontar prejuízo de R$ 708 milhões entre RJ e MG</a></h3>
+                    <p class="card-summary">Ferrovia de 733 km vai a leilão por apenas R$ 1 após estudo apontar prejuízo de R$ 708 milhões entre RJ e MG &amp;nbsp;&amp;nbsp; NSC Total</p>
                 </div>
                 <div class="card-footer">
-                    <span class="tag tag-regulacao">REGULAÇÃO</span>
+                    <span class="tag tag-concessao">CONCESSÃO</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">www.gov.br</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxNb3I1YThyc01NSmVMbEN5alJ2N0libWN4bVh6bHFLYTRaUUpJVGFET2xFclFTdEZDQ3pod3lIV0FXZkN4VTJmeXpXWTk4bkI4elp4cklnckhjZUFHMC1ySVpmRU9Lc1E1OUF3dDNHU1VuRXo3bTZkOV9aSHRNMVlBaVBfbm1iRlluQlFERHdLMkE1LTFtUXpz?oc=5" target="_blank" rel="noopener">Ferrovia Transnordestina Logística S.A. – FTL - Prorrogação Antecipada</a></h3>
+                    <p class="card-summary">Ferrovia Transnordestina Logística S.A. – FTL - Prorrogação Antecipada &amp;nbsp;&amp;nbsp; www.gov.br</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Brazil Journal</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRUNtN05LMnpkaW5EUTBRbFYzTi1ncFFRT0Y3Z19EeUdLY1Q5N1pWdGdKM0RGRF9aZ3JnaVBiU3JVeG9JQURVWkVIWndtbEtTaFRsbU9naHZiR2xoUkwyTHlfbkh5aWhtT3lHQktWaVNWUjg1NDlYYm1xUXZjOXFxX3c0VHVURWVreWRybmVzQVA1cHdWLTlWaFBzd0d2YWZsOEtBNGxHc2ZHZkE?oc=5" target="_blank" rel="noopener">BTG vence leilão e terá sua primeira rodovia no Brasil; ambição é crescer no setor</a></h3>
+                    <p class="card-summary">BTG vence leilão e terá sua primeira rodovia no Brasil; ambição é crescer no setor &amp;nbsp;&amp;nbsp; Brazil Journal</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-concessao">CONCESSÃO</span>
                     <time datetime="2026-12-18">18/12/2026</time>
                 </div>
             </article>
@@ -1358,14 +1307,46 @@
             <article class="card">
                 <div>
                     <div class="card-meta">
-                        <span class="card-source">R7</span>
+                        <span class="card-source">NeoFeed</span>
                         
                     </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxNUDVJYW02dElERmsyNG9GNW93YjZkbGZqUGtSMWpoR1luaEVmdV8zTUh6NVJpR1JIdU1XbDdpdlRiWS1wV2xDTHZFclRmdmJ1aURNbEhhb1Y3dVdldjdtNkVBRHFsS1A3VUxKZGdla1BNOUpWVnFRN1EwOEdoQTc3ZzVDV21WS2ZsaFRacVM5WUI2VERCamE5RnpRUy1oOXBMX1UyZmZTYkhaLVZDbERZWkRja3pweDV0SDVwNkEyX0xqSkhNVEE?oc=5" target="_blank" rel="noopener">Meio-campista da Ferroviária fala sobre temporada vitoriosa</a></h3>
-                    <p class="card-summary">Meio-campista da Ferroviária fala sobre temporada vitoriosa &amp;nbsp;&amp;nbsp; R7</p>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOU1JLTGNIeUtkSWk0U3RFYl91a2MzaEtKR2NiM2ZMaXowV2tTcnQweEZwWnBCcFRXRGthSzhueXVrOEVuZEU4X0tzSU11ZUtVRlV0U1FrRWJZcnNDQjVaTVZ6ZW15VVExRjFncUZpTjUxLW5SalFGQ3FYc3hHVDlWLWJ3MHE4ZjRoLTNJWDBIWFpqbmxDcXZtRGZGaDFSYnN1aDFCd3RJSkp6bjZXN2ZYeVBkQm8wRmdSN3Z4XzMxY1QzWGg3?oc=5" target="_blank" rel="noopener">Com concessão recorde de R$ 23,4 bilhões, BTG faz das rodovias sua nova aposta em infraestrutura</a></h3>
+                    <p class="card-summary">Com concessão recorde de R$ 23,4 bilhões, BTG faz das rodovias sua nova aposta em infraestrutura &amp;nbsp;&amp;nbsp; NeoFeed</p>
                 </div>
                 <div class="card-footer">
-                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
+                    <span class="tag tag-concessao">CONCESSÃO</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">www.gov.br</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiiAJBVV95cUxQWEJyTGRkaVJ0dTVUa1hOQ3c2WFRVaEQwNm1zdGFjREVLWml6eW5lMW1BOHk3dWRJdF9QYmdxci1BTUwwcmRjeU93bUNqOEZfNVVSQXlnY3dOZkk1dGRncW83TWt2VzAzMzFaUUlodURYQWlCSXoxWktUbEdyeVF1YkZ6VWxoVUxqS0NOX2hTai1UVVBYNXRWMktCd2l5Y0h4a3BPNHRxaFRkT3F0YzY3bzVmR0cwMDJDNXJWWTkwb1d5cUhLQ1JxU2oxSl9ldnA1NFB3RmNzcjI0SHF6cUJKQmpzV2p5Tk1NZzBneEZhUTdwbVg4anFzRC01VV82bWZxeUhCb0VsWEI?oc=5" target="_blank" rel="noopener">DNIT alerta para serviços de manutenção nas rodovias do Rio Grande do Sul a partir deste sábado (19)</a></h3>
+                    <p class="card-summary">DNIT alerta para serviços de manutenção nas rodovias do Rio Grande do Sul a partir deste sábado (19) &amp;nbsp;&amp;nbsp; www.gov.br</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-utilidade">UTILIDADE PÚBLICA</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">www.gov.br</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMigwJBVV95cUxPQkI1cG5yV2FHd2V3V1pENFllWjdzdDc2R1VHNURlQVRXNEEtX0NXZk03bk41UlZodHhCVGVVV2NEc19CQ2RqY1B4YW93TGdaUVk2T1BMQjJ6MVlGN0RlQ2ExMk1GaGZtRHRNQmdZaEVFQnpKLVd3a0dHemFoWmQwalFYZjZZVTRqZFJGWTNUeHNjbXh2N2hVVjBxdGVNT3gtYjBGaGlfRVlnWHNWM2l5Um9qWHpLMi1uR0FhbExhMVdMTlJIR1V6dDlWVzNrLW01SzNIaW1zLVFyWVRUeEhLWWZvaFJkeWJ3Z19KTWxyWUxfZGRlUDN5OWxXMU4yTlpoZ2Y0?oc=5" target="_blank" rel="noopener">DNIT alerta para interdição total de pontes nas rodovias BR-463 e BR-267, em Mato Grosso do Sul</a></h3>
+                    <p class="card-summary">DNIT alerta para interdição total de pontes nas rodovias BR-463 e BR-267, em Mato Grosso do Sul &amp;nbsp;&amp;nbsp; www.gov.br</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-utilidade">UTILIDADE PÚBLICA</span>
                     <time datetime="2026-12-18">18/12/2026</time>
                 </div>
             </article>
@@ -1398,11 +1379,155 @@
             <article class="card">
                 <div>
                     <div class="card-meta">
+                        <span class="card-source">AeroJota</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9iRWV2SWs0YTdvc2lTenRPLXRlX0tZU1JmSXdsN3hlU05zeHRJQm1wdEJBdTdYZGlBTXRoTWo1dWo5VjNHWGZIbWNlTTdqTmdXc1JaWlN5UWJoYllNUnJqNDY1NzhEQQ?oc=5" target="_blank" rel="noopener">Regulamentação dos eVTOLs: presidente da ANAC defende cautela antes das operações</a></h3>
+                    <p class="card-summary">Regulamentação dos eVTOLs: presidente da ANAC defende cautela antes das operações &amp;nbsp;&amp;nbsp; AeroJota</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-inovacao">INOVAÇÃO</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Governo Federal</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxOa2lLQUlTdjMzSDdXVENwM2JJZnVtZXlGdWhla04wWC1YT3piSVNRb2NMeUN6Q28xU2Q3cUQtNHM5VnN0YzVMLU81TWg5aWxhQU5sU0FmYXdhQWFES2ZVOVdXWnd3c3JrUGsyNmFpbWhvRnJhNWFFMjJjN1RHVkdvaUFyLWIzeXQ5a3hidjF6OWtFX2FxdzhyNHd1ZVlrMDd1S3BEQzlVbnNaZ2tQN1FiYUd0TmpFc0Q2VDFBUg?oc=5" target="_blank" rel="noopener">Anac discute relatório final da 1ª fase do sandbox regulatório de vertiporto</a></h3>
+                    <p class="card-summary">Anac discute relatório final da 1ª fase do sandbox regulatório de vertiporto &amp;nbsp;&amp;nbsp; Governo Federal</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-inovacao">INOVAÇÃO</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Agência iNFRA</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOUHktT3Q4TXVBOXBXaGRpcEh3TWZOb1Jlc3AyZUZTbmkwN3NhRndqRGxpNklUV1FGNkNfMnlVMkZqejZQWXM0MlZvbWhubXZ6ZkpuTDhtTndqZHlEcnFtZTZiMVRyMmN6ZHllMVRnaEJaTHRTUnphaldEYTFneFY4aUVKMHhwZG5hZzY4RWhYYW9TNnBvWUV1MjRRMUZEUTZ4SHc?oc=5" target="_blank" rel="noopener">Política para eVTOLs sai em 2027, com operações previstas em dois anos</a></h3>
+                    <p class="card-summary">Política para eVTOLs sai em 2027, com operações previstas em dois anos &amp;nbsp;&amp;nbsp; Agência iNFRA</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-inovacao">INOVAÇÃO</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Portal da Câmara dos Deputados</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxNeDc5Vmo5UUdFeHQwZjg4XzBtSkNUQXdYUDZnQkdzcmI3NlAzUWdkcE8wcnI3YmNqdFNZTkd6Ty1VTFE2UFJOdmR5UWRRUXJSb3E2VE80alhIdElVUUhaa1U1ZUN3QlozOWY4dThGdHk3a05IVHZPaXVBQk5weUJ4R3ItVS1wZDNBemJWbHB0Y3MxUzhXSlF6VF96U2dsUm5mazJYQkExQzNzOWN5Ul95YmJxV1RuSExvdDRTdlFiUUE1VF8zcGthNUYzc2dTdjgxc2c?oc=5" target="_blank" rel="noopener">Comissão aprova projeto que proíbe afretamento de embarcação estrangeira em hidrovia nacional</a></h3>
+                    <p class="card-summary">Comissão aprova projeto que proíbe afretamento de embarcação estrangeira em hidrovia nacional &amp;nbsp;&amp;nbsp; Portal da Câmara dos Deputados</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-regulacao">REGULAÇÃO</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
                         <span class="card-source">Agência iNFRA</span>
                         
                     </div>
                     <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPRnRRblo4RlBlX2VoS3JxSVhPbXV3ZXJyc3dTeVd0UlFSMWZoYzRrc01qUU5LbmhzcXMzWFBmNEhDXzZLSTlndXVZSkRyOEVpaUNCdkhRM1dydTFrYU5UdG9YLWhvMkZnVk9iWWRkenRjSDNrRHNBTVE3SXZINEkyOGM5dnJkdm54ekRsMFJRRFFFNGhpbDQ3dDIzbw?oc=5" target="_blank" rel="noopener">ANTT aprova mais quatro chamamentos para exploração de ferrovias</a></h3>
                     <p class="card-summary">ANTT aprova mais quatro chamamentos para exploração de ferrovias &amp;nbsp;&amp;nbsp; Agência iNFRA</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Bloomberg Línea Brasil</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQU1BTSUZOOXJUT1ZUMGdFV2dYamY3dU9HWnlxTHRmNXZMZXRTNGVGM0JMZ2dXR1RROTB0cUZNX29lZm9TQ3BidWI2Si00clZhR1gwOW5uMzVIcDVTMmN6UVc2QmI4ajhrUUVQSnVhU0hfQmFSeTBSRjlOWkk3dk42NkEwYV9DM053cXlWWUd6ZlNRNUptcHFFMlk0TzdwLXVBS2dfdTRBSUZPVFNhdmhCaTRlQThSOEJNbUdR0gHPAUFVX3lxTE1ldFFvckVrakY3QjR4NjlXUU10RlV4TkhFZFBhMFZVTnItRl9iY1VMZXVaMzJQMlFoUTMyNThEMG0tanBfVEREQm9mSlpKQ2JoTUQyZGZtUGQwUlNuQ1B3d1hRYmlsd2Q2NXdzQVl3N1BsQWN6YnU4amE0SHUxR0dudC1RNlU5VEtPeTB5RUNfblVpdThSTUtTZEl0UzJIQzJ3Y0thZmU2NzMzQXc5SXo3dmhPZUdYYzItZnNqcUhCMTRvckxyVUVRMDlmaHhyOA?oc=5" target="_blank" rel="noopener">Rival da Eve, Joby aposta em Dubai para decolar em 2027 com seus ‘carros voadores’</a></h3>
+                    <p class="card-summary">Rival da Eve, Joby aposta em Dubai para decolar em 2027 com seus ‘carros voadores’ &amp;nbsp;&amp;nbsp; Bloomberg Línea Brasil</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-inovacao">INOVAÇÃO</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">R7</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxNdVM5QVl5dzlxN0FuV1ZxSDVLUlE5MzNFRWxKbWxwNERDaE4tUUdoUzhKaDRmTmhnUktmLUhLMktzek9jZUFxRDhpdFo5LUpkMWROSkdlVnQ5bEc5ZGluS1ZCRElKczd0WGh0R0tyU01MRUtuSktyU1A5dXlCYWlndVRxOUpJWlY5SzU2WURlWmduZUtrVkdWalkwc3g2QmNzS2oyRDZfSTJmTGpZNk5mUC1YN19HYnZNOEdub3dWUThGWjNrZTZHMDNLX0E0R2VHZFZhbWZmLVBmWEpSVlBXTGk0Vy1oQTBFbjZN?oc=5" target="_blank" rel="noopener">Eve Air Mobility destaca protagonismo do Brasil no desenvolvimento da Mobilidade Aérea Avançada</a></h3>
+                    <p class="card-summary">Eve Air Mobility destaca protagonismo do Brasil no desenvolvimento da Mobilidade Aérea Avançada &amp;nbsp;&amp;nbsp; R7</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-inovacao">INOVAÇÃO</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Portos e Navios</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://www.portosenavios.com.br/noticias/portos-e-logistica/terminal-da-ascensus-em-paranagua-projeta-fechar-2026-com-mais-de-200-mil-veiculos-e-preve-300-mil-em-2027" target="_blank" rel="noopener">Terminal da Ascensus em Paranaguá ultrapassa 200 mil veículos em 2026 e prevê 300 mil em 2027</a></h3>
+                    <p class="card-summary">O Terminal de Veículos Ascensus, no Porto de Paranaguá (PR), projeta fechar 2026 com mais de 200 mil veículos movimentados, somando importação e exportação, segundo comunicado divulgado em dezembro pelo Ascensus Group. A empresa calcula alta de 88% s…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Portos e Navios</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://www.portosenavios.com.br/noticias/ind-naval-e-offshore/enseada-amplia-perspectivas-com-autorizacao-para-operar-conteineres" target="_blank" rel="noopener">Enseada amplia perspectivas com autorização para operar contêineres</a></h3>
+                    <p class="card-summary">A Agência Nacional de Transportes Aquaviários (Antaq) autorizou a Enseada Indústria Naval a realizar operações de movimentação e armazenagem de cargas conteinerizadas em seu terminal de…Conteúdo…</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Aeroflap</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://www.aeroflap.com.br/aeroporto-de-guarulhos-suspendera-recebimento-de-cargas-por-cinco-dias-devido-ao-alto-volume-de-importacoes/" target="_blank" rel="noopener">Aeroporto de Guarulhos suspenderá recebimento de cargas por cinco dias devido ao alto volume de importações</a></h3>
+                    <p class="card-summary">A GRU Airport, concessionária responsável pelo Aeroporto Internacional de São Paulo, em Guarulhos, suspenderá temporariamente o recebimento de novas cargas no Terminal de Cargas (TECA) a partir da próxima segunda-feira, 7 de dezembro de 2026, à 0h. A…</p>
                 </div>
                 <div class="card-footer">
                     <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
@@ -1446,30 +1571,14 @@
             <article class="card">
                 <div>
                     <div class="card-meta">
-                        <span class="card-source">NSC Total</span>
+                        <span class="card-source">Portal da Câmara dos Deputados</span>
                         
                     </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxPRDVjTk9rcjB2S0ZHa2pWazlkM1JDMFNHT1FKZXhCcjlHQk5uWi1Ha19MN0lGdDNQV2RIN1JBVllxWmFPMm1MVHdVbkJzbnMzT0Z5aUhsNGdqcVBwZGQzLUpUMkJZTUJEQVVVaVprZXQwR1FWeVd3Nm9RX2NzZTFzN2twT2xqTlR6ZVFhTnlDemVmMGQ3N1Fka1d0bXZEeXU5YTN4WDJjYklKcEVlUE9tX2cyQjV2bUpZck43UlJBTjlzMkx1NzFvb2E5WjlidE9rQnRzOUlzNGxxMTFtbHF2OUJRb29YVHNyYW1F?oc=5" target="_blank" rel="noopener">Ferrovia de 733 km vai a leilão por apenas R$ 1 após estudo apontar prejuízo de R$ 708 milhões entre RJ e MG</a></h3>
-                    <p class="card-summary">Ferrovia de 733 km vai a leilão por apenas R$ 1 após estudo apontar prejuízo de R$ 708 milhões entre RJ e MG &amp;nbsp;&amp;nbsp; NSC Total</p>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdlBTZzJXQzBDSlpPWlJtUGNLZjNqVk9LbHVCN0lSdTgzYVBmQUJUSlBad1U3TzhfWW1mekVlQ2QwOVZHTXU1OHZFWkM4OEozYkVTUjFXQTBpamNWTkp4WUhlSWU5R2U2bk5RVTRNWWJZUnZmanNpLUxGUzNZQk1DYnVObjVVX05nZURrRmRBVWthTC1mU19nR195akw4a2taaVdneXNVVVJ6WkY1alp1OVNsektkNXNYYzFn?oc=5" target="_blank" rel="noopener">Comissão aprova projeto que federaliza trecho da rodovia TO-080 no Tocantins</a></h3>
+                    <p class="card-summary">Comissão aprova projeto que federaliza trecho da rodovia TO-080 no Tocantins &amp;nbsp;&amp;nbsp; Portal da Câmara dos Deputados</p>
                 </div>
                 <div class="card-footer">
-                    <span class="tag tag-concessao">CONCESSÃO</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">www.gov.br</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxNb3I1YThyc01NSmVMbEN5alJ2N0libWN4bVh6bHFLYTRaUUpJVGFET2xFclFTdEZDQ3pod3lIV0FXZkN4VTJmeXpXWTk4bkI4elp4cklnckhjZUFHMC1ySVpmRU9Lc1E1OUF3dDNHU1VuRXo3bTZkOV9aSHRNMVlBaVBfbm1iRlluQlFERHdLMkE1LTFtUXpz?oc=5" target="_blank" rel="noopener">Ferrovia Transnordestina Logística S.A. – FTL - Prorrogação Antecipada</a></h3>
-                    <p class="card-summary">Ferrovia Transnordestina Logística S.A. – FTL - Prorrogação Antecipada &amp;nbsp;&amp;nbsp; www.gov.br</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
+                    <span class="tag tag-regulacao">REGULAÇÃO</span>
                     <time datetime="2026-12-18">18/12/2026</time>
                 </div>
             </article>
@@ -1542,6 +1651,38 @@
             <article class="card">
                 <div>
                     <div class="card-meta">
+                        <span class="card-source">Aero Magazine</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://aeromagazine.uol.com.br/artigo/anac-prorroga-consulta-slots-aeroporto-congonhas-2027.html" target="_blank" rel="noopener">ANAC prorroga consulta sobre slots no aeroporto de Congonhas</a></h3>
+                    <p class="card-summary">ANAC prorroga até 26 de fevereiro de 2027 a consulta sobre critérios de alocação de slots e acesso de novas companhias aéreas no aeroporto de Congonhas</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-utilidade">UTILIDADE PÚBLICA</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">Governo Federal</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxQQ2hndWlVRUxZVmJEYnhVbnZiQ3prS1c2ZkRXZEg2d0ZQVnV6VnhlMFI2OXdBdXRiaGNwZEEwRGd6eGNrNHZiX2w3czU3ZFhReERSblRhWHJ0X2JXam1heFgteFNMQ0pKUmRxenptenFXQkhwUGVSM0xFMTQ2LTh1Ri11dFFlaDV4UTh4bFZjdUR1ZE5kLU1fcGRjVDFYTjJRdDZWUkdfRzVGRXZkMXR4QlRpVjNLa2hVZ3RoeFp4cmQ0RlVia2Q0cGFtelp2a0dpclhmMGxn?oc=5" target="_blank" rel="noopener">ANTAQ realiza 907 fiscalizações em portos e serviços de navegação em 2026</a></h3>
+                    <p class="card-summary">ANTAQ realiza 907 fiscalizações em portos e serviços de navegação em 2026 &amp;nbsp;&amp;nbsp; Governo Federal</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-utilidade">UTILIDADE PÚBLICA</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
                         <span class="card-source">Governo Federal</span>
                         
                     </div>
@@ -1566,6 +1707,22 @@
                 </div>
                 <div class="card-footer">
                     <span class="tag tag-utilidade">UTILIDADE PÚBLICA</span>
+                    <time datetime="2026-12-18">18/12/2026</time>
+                </div>
+            </article>
+        
+
+            <article class="card">
+                <div>
+                    <div class="card-meta">
+                        <span class="card-source">R7</span>
+                        
+                    </div>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxNUDVJYW02dElERmsyNG9GNW93YjZkbGZqUGtSMWpoR1luaEVmdV8zTUh6NVJpR1JIdU1XbDdpdlRiWS1wV2xDTHZFclRmdmJ1aURNbEhhb1Y3dVdldjdtNkVBRHFsS1A3VUxKZGdla1BNOUpWVnFRN1EwOEdoQTc3ZzVDV21WS2ZsaFRacVM5WUI2VERCamE5RnpRUy1oOXBMX1UyZmZTYkhaLVZDbERZWkRja3pweDV0SDVwNkEyX0xqSkhNVEE?oc=5" target="_blank" rel="noopener">Meio-campista da Ferroviária fala sobre temporada vitoriosa</a></h3>
+                    <p class="card-summary">Meio-campista da Ferroviária fala sobre temporada vitoriosa &amp;nbsp;&amp;nbsp; R7</p>
+                </div>
+                <div class="card-footer">
+                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
                     <time datetime="2026-12-18">18/12/2026</time>
                 </div>
             </article>
@@ -1670,107 +1827,11 @@
             <article class="card">
                 <div>
                     <div class="card-meta">
-                        <span class="card-source">NeoFeed</span>
+                        <span class="card-source">Brasil 247</span>
                         
                     </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOU1JLTGNIeUtkSWk0U3RFYl91a2MzaEtKR2NiM2ZMaXowV2tTcnQweEZwWnBCcFRXRGthSzhueXVrOEVuZEU4X0tzSU11ZUtVRlV0U1FrRWJZcnNDQjVaTVZ6ZW15VVExRjFncUZpTjUxLW5SalFGQ3FYc3hHVDlWLWJ3MHE4ZjRoLTNJWDBIWFpqbmxDcXZtRGZGaDFSYnN1aDFCd3RJSkp6bjZXN2ZYeVBkQm8wRmdSN3Z4XzMxY1QzWGg3?oc=5" target="_blank" rel="noopener">Com concessão recorde de R$ 23,4 bilhões, BTG faz das rodovias sua nova aposta em infraestrutura</a></h3>
-                    <p class="card-summary">Com concessão recorde de R$ 23,4 bilhões, BTG faz das rodovias sua nova aposta em infraestrutura &amp;nbsp;&amp;nbsp; NeoFeed</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-concessao">CONCESSÃO</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">CNN Brasil</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNOGFvekdyeTZraEtwUi1rWko1NWZDOGRMa1YwQWw2WU5tNzNzcUtHNXNmODNVbDhKdFo3SU9Pd1N2dWxOZi16Wk9wUkJGZ0dUZWNSeXFrYkNkaUJRWGRIYV9FVXBJNmNMZDJzMmpyMTZHTXJyc0w5eWpyZ2NxZkVfdVZLMXdfZmxKQnB2emo0QmFGd2V6M1B1OEYtd0I5cG5HeDUtRHJRQnBvSjR2YU5N?oc=5" target="_blank" rel="noopener">Primeiro leilão de ferrovias em cinco anos é vencido por empresa portuária</a></h3>
-                    <p class="card-summary">Primeiro leilão de ferrovias em cinco anos é vencido por empresa portuária &amp;nbsp;&amp;nbsp; CNN Brasil</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-concessao">CONCESSÃO</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">O GLOBO</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxONGpxRGx4R2VCN0NsTXZNckNqaFlzMDRCTGxpc192eUJlZjR3TUlsOU1NRlBjOGxuX1NUT0t6dFlKMm40LTh2ekd2TEsyOGtKRUNJU0F6dkVCVVBMYUtKU0hpQWhiNzZJWGo5TmlWdUVsR25fc0hTQUxnRGpzUjdMWTZFb2hHaUoyNFl2aHNQbGJDNF96cDN5clFsdjVnVU1nemFLSDFWT1h1WnhqTGVxOUFDenRqcWNUSDdtaU4yX3VMUdIB0AFBVV95cUxNS0RHMzJuRkhHcVg0elkxLUhBM2dxcWhwaDUwVExDQVZCM25KR1RPX0FGNjBXajZJQVRTNFZYZ3IxYklqdUQwLTRQbGlSQ2FVQzR1RC16TjdMODFhMWtadkFreUtKNTg4dkRXWkI0eWdGb21TQVE5cFE2X1lyZ3FrT01VMWFYMEtIQkZmNWNMMERVM2tTZnNWSUNMMzBFai04OHB2aUw0Yl8xTm5kWWIwRDBtWUdjdVM2S3hta2tyZmRLUlRjUFZkXzlReGk4cjdS?oc=5" target="_blank" rel="noopener">Aeroporto de Brasília vai a leilão hoje com apenas um interessado</a></h3>
-                    <p class="card-summary">Aeroporto de Brasília vai a leilão hoje com apenas um interessado &amp;nbsp;&amp;nbsp; O GLOBO</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-concessao">CONCESSÃO</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">Agência iNFRA</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNUlpSRnE3alE4VDRweG5lWUhYVUtEMVpFbWUyWU1GMEZiaHZ1bHZqazNCUERTWlBnenRlVlVZNEc5cDNzTGxtMjVWRVQxOElsdlZHZ3EtbXExZFcyUmJFTFF4QzFjNVFnZW1SWXJTa2xPWVA0WEFPS2QyQnF2b0IyV0xycVBQRm0zSFVoaVRlNkduM2tWVjIyUmlxbUFMMURGdS1F?oc=5" target="_blank" rel="noopener">Leilão confirma manutenção da Inframerica no Aeroporto de BSB até 2037</a></h3>
-                    <p class="card-summary">Leilão confirma manutenção da Inframerica no Aeroporto de BSB até 2037 &amp;nbsp;&amp;nbsp; Agência iNFRA</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-concessao">CONCESSÃO</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">Poder360</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNeU5qYnhSSlRWN2NRMmhVR3Z1N3Z2SzVKelpHcU4yd19nTkZBU1FHMGpRVG53YWFjcWVibXc3Vjg1cFF2a010TklWdndxMzhGRzFSLUhIdjNJUjhXbDFUUlVHYmtvZzRwX1Jjd2ZNYXRuSzJuYmJEY0p4OG1BUGRMRExpQWZsQVBVaVdmUXR5TVNsbWVVdTF4UHlheWQ4T2c?oc=5" target="_blank" rel="noopener">Leilões de ferrovia e aeroporto recebem uma proposta cada</a></h3>
-                    <p class="card-summary">Leilões de ferrovia e aeroporto recebem uma proposta cada &amp;nbsp;&amp;nbsp; Poder360</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-impacto">IMPACTO OPERACIONAL</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">www.gov.br</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMiiAJBVV95cUxQWEJyTGRkaVJ0dTVUa1hOQ3c2WFRVaEQwNm1zdGFjREVLWml6eW5lMW1BOHk3dWRJdF9QYmdxci1BTUwwcmRjeU93bUNqOEZfNVVSQXlnY3dOZkk1dGRncW83TWt2VzAzMzFaUUlodURYQWlCSXoxWktUbEdyeVF1YkZ6VWxoVUxqS0NOX2hTai1UVVBYNXRWMktCd2l5Y0h4a3BPNHRxaFRkT3F0YzY3bzVmR0cwMDJDNXJWWTkwb1d5cUhLQ1JxU2oxSl9ldnA1NFB3RmNzcjI0SHF6cUJKQmpzV2p5Tk1NZzBneEZhUTdwbVg4anFzRC01VV82bWZxeUhCb0VsWEI?oc=5" target="_blank" rel="noopener">DNIT alerta para serviços de manutenção nas rodovias do Rio Grande do Sul a partir deste sábado (19)</a></h3>
-                    <p class="card-summary">DNIT alerta para serviços de manutenção nas rodovias do Rio Grande do Sul a partir deste sábado (19) &amp;nbsp;&amp;nbsp; www.gov.br</p>
-                </div>
-                <div class="card-footer">
-                    <span class="tag tag-utilidade">UTILIDADE PÚBLICA</span>
-                    <time datetime="2026-12-18">18/12/2026</time>
-                </div>
-            </article>
-        
-
-            <article class="card">
-                <div>
-                    <div class="card-meta">
-                        <span class="card-source">www.gov.br</span>
-                        
-                    </div>
-                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMigwJBVV95cUxPQkI1cG5yV2FHd2V3V1pENFllWjdzdDc2R1VHNURlQVRXNEEtX0NXZk03bk41UlZodHhCVGVVV2NEc19CQ2RqY1B4YW93TGdaUVk2T1BMQjJ6MVlGN0RlQ2ExMk1GaGZtRHRNQmdZaEVFQnpKLVd3a0dHemFoWmQwalFYZjZZVTRqZFJGWTNUeHNjbXh2N2hVVjBxdGVNT3gtYjBGaGlfRVlnWHNWM2l5Um9qWHpLMi1uR0FhbExhMVdMTlJIR1V6dDlWVzNrLW01SzNIaW1zLVFyWVRUeEhLWWZvaFJkeWJ3Z19KTWxyWUxfZGRlUDN5OWxXMU4yTlpoZ2Y0?oc=5" target="_blank" rel="noopener">DNIT alerta para interdição total de pontes nas rodovias BR-463 e BR-267, em Mato Grosso do Sul</a></h3>
-                    <p class="card-summary">DNIT alerta para interdição total de pontes nas rodovias BR-463 e BR-267, em Mato Grosso do Sul &amp;nbsp;&amp;nbsp; www.gov.br</p>
+                    <h3 class="card-title"><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxOcEcwSXVqRWFJWmZQVXk0cnRWc3FvM2Nyclo5OVFmVU5DMVNuWElfOXZkY0dqT0hQRklDenZDTFRjRFN6M1NkNWVqZFJYOU1SLVhPUEl2SmczX3EtcU1YRTlyaE5oMEZ0TDhuemJONkNtdUhPcVB3WXh6VUNEUGJFSm1ZSFVES2Zld1dxQl94R21nZ2RCS2loZmZ4MktMQQ?oc=5" target="_blank" rel="noopener">Alencar Santana propõe postos da Anac em aeroportos brasileiros</a></h3>
+                    <p class="card-summary">Alencar Santana propõe postos da Anac em aeroportos brasileiros &amp;nbsp;&amp;nbsp; Brasil 247</p>
                 </div>
                 <div class="card-footer">
                     <span class="tag tag-utilidade">UTILIDADE PÚBLICA</span>

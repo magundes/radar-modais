@@ -35,6 +35,9 @@ from datetime import datetime
 
 from validacao_links import link_esta_no_ar, tem_paywall
 import funil_estrutural
+import pipeline_utils
+
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 GN = "https://news.google.com/rss/search?q={q}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
@@ -544,12 +547,16 @@ def gerar_html(noticias_filtradas):
     with open(base_path, "r", encoding="utf-8") as f:
         html = f.read()
 
-    # Ordena (score desc) e agrupa por aba.
+    # Ordena (score desc), classifica por CONTEÚDO (impede vazamento entre abas)
+    # e agrupa por aba.
     ordenadas = sorted(noticias_filtradas, key=lambda x: x.get("score", 0), reverse=True)
     por_cat = {"portos": [], "aeroportos": [], "hidrovias": [],
                "rodovias-ferrovias": [], "regulacao-dou": []}
     for it in ordenadas:
-        cat = it["categoria"] if it["categoria"] in por_cat else "regulacao-dou"
+        cat = pipeline_utils.classificar_modal(
+            it.get("titulo", ""), it.get("resumo", ""), it.get("categoria")
+        )
+        it["categoria"] = cat
         por_cat[cat].append(it)
 
     # Hero = maior score da aba; o resto vira card no grid.
@@ -631,8 +638,32 @@ def main():
     print(f"Duplicados removidos: {duplicados}")
     print(f"Selo Assinante (paywall): {paywall}")
 
+    # --- pipeline_utils: idempotência, staging e saúde ---
+    t0 = time.time()
+    state = pipeline_utils.carregar_state(DATA_DIR)
+    novos, repetidos = pipeline_utils.filtrar_novos(filtradas, state)
+    print(f"\n[pipeline] Novos (pós-hash): {len(novos)} | Repetidos: {len(repetidos)}")
+
+    staging_path = pipeline_utils.salvar_staging(DATA_DIR, "radar-modais", filtradas)
+    pipeline_utils.registrar_hashes(state, filtradas)
+    state_path = pipeline_utils.salvar_state(DATA_DIR, state)
+
     out, size = gerar_html(filtradas)
     print(f"\nPortal gerado: {out} ({size} bytes)")
+    print(f"[pipeline] staging: {staging_path}")
+    print(f"[pipeline] state: {state_path}")
+
+    duracao = time.time() - t0
+    pipeline_utils.registrar_saude(
+        pipeline="radar-modais",
+        duracao_s=duracao,
+        coletados=len(unicos),
+        novos=len(novos),
+        enviados_llm=0,  # zero token no dia a dia
+        erros=d_link + len([1 for f in est.values() if f.get("desc_link", 0)]),
+        tokens_estimados=0,
+    )
+    print("[pipeline] saúde registrada em saude_pipelines.md")
 
     # Amostra das manchetes (para aprovação)
     print("\n--- AMOSTRA (top 25 por score) ---")

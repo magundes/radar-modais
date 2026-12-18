@@ -17,7 +17,7 @@
             --border: #E2E8F0;
             --accent: #0F4C5C;
             --accent-hover: #135D70;
-            --accent-ink: #0F4C5C;
+            --accent-ink: #235c4f;
             --accent-soft: #E6F1F4;
             --badge-paywall: #FEF3C7;
             --badge-paywall-text: #92400E;
@@ -41,10 +41,10 @@
             --text: #F1F5F9;
             --text-muted: #94A3B8;
             --border: #1E293B;
-            --accent: #14B8A6;
-            --accent-hover: #2DD4BF;
-            --accent-ink: #5EEAD4;
-            --accent-soft: #0F2E2A;
+            --accent: #3d8b7d;
+            --accent-hover: #4a9d8f;
+            --accent-ink: #8fc9bf;
+            --accent-soft: #12302c;
             --badge-paywall: #451A03;
             --badge-paywall-text: #FBBF24;
             --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
@@ -53,7 +53,7 @@
             --tag-inov-bg: #2E1065;  --tag-inov-fg: #C4B5FD;
             --tag-conc-bg: #1E3A8A;  --tag-conc-fg: #93C5FD;
             --tag-reg-bg:  #451A03;  --tag-reg-fg:  #FCD34D;
-            --tag-imp-bg:  #042F2E;  --tag-imp-fg:  #5EEAD4;
+            --tag-imp-bg:  #042F2E;  --tag-imp-fg:  #8fd0c2;
             --tag-util-bg: #1E293B;  --tag-util-fg: #CBD5E1;
         }
 
@@ -300,23 +300,32 @@
 
         .section-header span { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
-        /* ---------- Hero (destaque de capa) ---------- */
+        /* ---------- Hero (destaque de capa — sóbrio) ---------- */
         .hero {
             position: relative;
             display: block;
             text-decoration: none;
             color: inherit;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 3px solid #3b8275;
             border-radius: 12px;
             padding: 1.75rem 2rem;
             margin-bottom: 1.75rem;
             overflow: hidden;
-            box-shadow: var(--shadow-md);
+            box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.65);
             transition: var(--transition);
         }
 
-        .hero:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -18px rgba(15, 76, 92, 0.55); }
-        .hero:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+        [data-theme="dark"] .hero { background: #131b2b; }
+
+        .hero:hover {
+            transform: translateY(-2px);
+            border-left-color: #4a9d8f;
+            box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero:focus-visible { outline: 3px solid #3b8275; outline-offset: 3px; }
 
         .hero-eyebrow {
             display: inline-flex;
@@ -326,8 +335,9 @@
             font-weight: 700;
             letter-spacing: 0.09em;
             text-transform: uppercase;
-            color: #FFFFFF;
-            background: rgba(255, 255, 255, 0.16);
+            color: #cfe3df;
+            background: rgba(59, 130, 117, 0.18);
+            border: 1px solid rgba(59, 130, 117, 0.35);
             padding: 0.3rem 0.65rem;
             border-radius: 999px;
             margin-bottom: 0.9rem;
@@ -338,7 +348,7 @@
             font-weight: 800;
             letter-spacing: -0.02em;
             line-height: 1.25;
-            color: #FFFFFF;
+            color: #f1f5f9;
             margin-bottom: 0.6rem;
             max-width: 46ch;
         }
@@ -346,7 +356,7 @@
         .hero-summary {
             font-size: 0.95rem;
             line-height: 1.55;
-            color: rgba(255, 255, 255, 0.88);
+            color: #94a3b8;
             max-width: 64ch;
             margin-bottom: 1.1rem;
         }
@@ -357,12 +367,12 @@
             justify-content: space-between;
             gap: 1rem;
             flex-wrap: wrap;
-            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
             padding-top: 0.9rem;
         }
 
-        .hero-source { font-size: 0.8rem; font-weight: 600; color: rgba(255, 255, 255, 0.92); }
-        .hero-cta { font-size: 0.82rem; font-weight: 600; color: #FFFFFF; display: inline-flex; align-items: center; gap: 0.35rem; }
+        .hero-source { font-size: 0.8rem; font-weight: 600; color: #cbd5e1; }
+        .hero-cta { font-size: 0.82rem; font-weight: 600; color: #8fd0c2; display: inline-flex; align-items: center; gap: 0.35rem; }
         .hero-cta svg { width: 14px; height: 14px; }
 
         /* ---------- Grid e Cards ---------- */

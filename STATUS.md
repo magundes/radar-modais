@@ -72,6 +72,20 @@ posse, cerimônia e trânsito comum; duplicatas agrupadas em 1 card.
 - **Paywall**: `tem_paywall()` marca domínio fechado com selo discreto
   `Assinante` (contraste AA nos dois temas).
 
+## Pipeline (pipeline_utils.py)
+
+- **Idempotência**: `data/state.json` guarda até 3.000 hashes (SHA-256 curto de
+  URL + título normalizado); segunda execução marca itens como repetidos.
+- **Staging**: `data/staging/radar-modais_YYYY-MM-DD.json` (coleta em disco).
+- **Classificação por conteúdo**: `classificar_modal(titulo, resumo)` com
+  prioridade fixa Regulação & DOU → Aeroportos → Portos → Hidrovias → Rodovias &
+  Ferrovias (impede vazamento entre abas; ex.: "Aeroporto de Brasília" cai em
+  Aeroportos, não em Rodovias).
+- **Teto/retry**: `executar_com_teto(itens, fn_llm, teto)` com 1 retry por item.
+- **Saúde**: append em `Hermes Vault/saude_pipelines.md` (pipeline, horário,
+  duração, coletados, novos, enviados LLM, erros, tokens est.).
+- `data/` está no `.gitignore` (estado local, não versionado).
+
 ## Regras que não podem quebrar
 
 1. `validacao_links.py` deve permanecer **idêntico** (hash) ao de `Scripts/`.
@@ -80,3 +94,4 @@ posse, cerimônia e trânsito comum; duplicatas agrupadas em 1 card.
 4. 5 `tab-content` + 5 `switchTab` no `index.html`.
 5. 100% dos links aprovados validados com HTTP < 400.
 6. `--no-email` (argparse) desativa envio de newsletter.
+7. `funil_estrutural.py` e `validacao_links.py` não são editados por ajustes de UI/pipeline.
