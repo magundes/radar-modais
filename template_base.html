@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -465,6 +465,84 @@
             border-bottom-color: var(--accent-ink);
         }
 
+        /* ---------- Newsletter (bloco discreto acima do rodapé) ---------- */
+        .news-assinar {
+            max-width: 1240px;
+            margin: 3.5rem auto 0;
+            padding: 1.4rem 2rem;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+        .news-assinar h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--text);
+            margin: 0 0 0.3rem;
+        }
+        .news-assinar-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin: 0 0 0.9rem;
+        }
+        .news-assinar-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            align-items: stretch;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .news-assinar-label {
+            position: absolute;
+            width: 1px; height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+        .news-assinar-input {
+            flex: 1 1 220px;
+            min-width: 0;
+            padding: 0.55rem 0.75rem;
+            font: inherit;
+            font-size: 0.85rem;
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+        .news-assinar-input::placeholder { color: var(--text-muted); opacity: 1; }
+        .news-assinar-input:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 1px;
+            border-color: var(--accent);
+        }
+        .news-assinar-btn {
+            flex: 0 0 auto;
+            padding: 0.55rem 1rem;
+            font: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .news-assinar-btn:hover,
+        .news-assinar-btn:focus-visible { background: var(--accent-hover); border-color: var(--accent-hover); }
+        .news-assinar-btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+        .news-assinar-ok {
+            min-height: 1.2em;
+            margin: 0.6rem 0 0;
+            font-size: 0.8rem;
+            color: var(--accent-ink);
+        }
+        [data-theme="dark"] .news-assinar-btn { color: #03100d; }
+
         /* ---------- Responsivo ---------- */
         @media (max-width: 760px) {
             header { padding: 0.9rem 1rem; }
@@ -485,7 +563,7 @@
         }
     </style>
 </head>
-<body data-theme="light">
+<body>
 
     <header>
         <div class="header-top">
@@ -584,6 +662,17 @@
         </div>
     </main>
 
+    <section class="news-assinar" aria-labelledby="newsAssinarTitulo">
+        <h2 id="newsAssinarTitulo">Receba o briefing no seu e-mail</h2>
+        <p class="news-assinar-sub">Resumo diário dos principais movimentos do setor, direto na sua caixa de entrada.</p>
+        <form class="news-assinar-form" id="newsAssinarForm" action="#" method="post" novalidate>
+            <label class="news-assinar-label" for="newsAssinarEmail">Seu e-mail</label>
+            <input class="news-assinar-input" type="email" id="newsAssinarEmail" name="email" placeholder="voce@email.com" autocomplete="email" aria-label="E-mail para assinatura da newsletter" required>
+            <button class="news-assinar-btn" type="submit">Assinar gratuitamente</button>
+        </form>
+        <p class="news-assinar-ok" id="newsAssinarOk" role="status" aria-live="polite"></p>
+    </section>
+
     <footer class="site-footer">
         <p>Radar Modais • Inteligência em Infraestrutura e Logística</p>
         <p class="eco">Ecossistema <a href="https://radardoeixo.com.br" target="_blank" rel="noopener noreferrer">Radar do Eixo</a> • <a href="https://pregaomatinal.com.br" target="_blank" rel="noopener noreferrer">Pregão Matinal</a></p>
@@ -599,14 +688,14 @@
         }
 
         function toggleTheme() {
-            const body = document.body;
-            const next = body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-            body.setAttribute('data-theme', next);
+            const root = document.documentElement;
+            const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            root.setAttribute('data-theme', next);
             localStorage.setItem('radar_theme', next);
         }
 
         const savedTheme = localStorage.getItem('radar_theme') || 'light';
-        document.body.setAttribute('data-theme', savedTheme);
+        document.documentElement.setAttribute('data-theme', savedTheme);
 
         // Busca client-side (filtra cards e heroes)
         function filterNews() {
